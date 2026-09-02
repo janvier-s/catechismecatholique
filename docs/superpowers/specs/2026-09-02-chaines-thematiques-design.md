@@ -94,9 +94,9 @@ La configuration retenue domine `top 2` seul sur presque tout — plus de chaîn
 | --- | --- | --- |
 | **Magistériel** | 63 | chaque pas repose sur un `cross_ref` du CEC (arêtes toutes ≥ 6) |
 | **Mixte** | 83 | pas magistériels et pas scripturaires mêlés |
-| **Scripturaire** | 2 | aucun lien d'auteur — **exclu de la v1** |
+| **Scripturaire** | 2 | aucun lien d'auteur ; rapprochement par l'Écriture seule |
 
-Ce rang est calculé, non estimé, et doit être exposé au lecteur : « chaque maillon de cette chaîne est un renvoi du Catéchisme lui-même » n'est pas la même affirmation que « cette chaîne est rapprochée par l'Écriture ».
+Ce rang est **une étiquette, jamais un filtre** : il est calculé, non estimé, et doit être exposé au lecteur : « chaque maillon de cette chaîne est un renvoi du Catéchisme lui-même » n'est pas la même affirmation que « cette chaîne est rapprochée par l'Écriture ».
 
 ---
 
@@ -157,7 +157,7 @@ Conséquences :
 - Champs éditables : titre, description, **grappe** (cf. §7.1).
 - Clavier : approuver / rejeter / éditer / suivant, avec compteur d'avancement sur les 148.
 
-La revue porte sur l'intégralité des 148 chaînes ; rien n'est publié sans lecture (décision arrêtée : *generate-and-review*, et non un rang publié d'office). Les 2 chaînes purement scripturaires sont revues comme les autres mais retenues hors publication en v1 : **148 revues, 146 publiables au plus**.
+La revue porte sur l'intégralité des 148 chaînes ; rien n'est publié sans lecture (décision arrêtée : *generate-and-review*, et non un rang publié d'office). Le rang de provenance ne conditionne pas la publication : les 2 chaînes purement scripturaires sont revues et publiables comme les autres.
 
 ---
 
@@ -269,7 +269,7 @@ if (hasChains) ren.push({ id: 'chains', label: 'Chaînes' });
 Extraction hors ligne · génération des titres · route de revue · les 148 chaînes revues · section `/chaines` · sous-onglet du study panel · attribution de la source.
 
 **Hors périmètre (v2)**
-Chaînes entre chaînes · signets utilisateur · intégration à la recherche · les 2 chaînes purement scripturaires · édition fine des membres (fusion, scission, réordonnancement manuel) · augmentation de la couverture au-delà de 16 %.
+Chaînes entre chaînes · signets utilisateur · intégration à la recherche · édition fine des membres (fusion, scission, réordonnancement manuel) · augmentation de la couverture au-delà de 16 %.
 
 ---
 
@@ -283,6 +283,7 @@ Chaînes entre chaînes · signets utilisateur · intégration à la recherche �
 6. **`decay` 0,5 + top 2 par thème.** Chaîne serrée préférée à chaîne longue.
 7. **Le titre ne vient jamais du thème**, toujours des paragraphes membres.
 8. **L'extraction ne tourne pas au build.**
+9. **La revue humaine est l'unique porte de publication.** Le rang de provenance est une étiquette affichée au lecteur, jamais un filtre automatique : filtrer sur la provenance en plus de la revue reviendrait à doubler la porte avec le moins bon des deux critères, et à écarter des chaînes avant même de les avoir lues.
 
 ---
 
