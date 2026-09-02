@@ -182,7 +182,7 @@ Les 208 thèmes d'extraction et les 10 grappes de `GlossaryClusterId` sont deux 
 
 ### 7.2 Page de chaîne
 
-Ordre de parcours, jamais l'ordre numérique. Chaque pas affiche sa provenance. Navigation précédent/suivant **à l'intérieur** de la chaîne. Le rang de provenance de la chaîne (magistériel / mixte) est affiché en tête.
+Ordre de parcours, jamais l'ordre numérique. Chaque pas affiche sa provenance. Navigation précédent/suivant **à l'intérieur** de la chaîne. Le rang de provenance de la chaîne (magistériel / mixte / scripturaire) est affiché en tête.
 
 ---
 
@@ -199,7 +199,7 @@ Générés dans `static/data/cec/chains/` par `prepare-data.ts`, à partir de `c
     description: string;
     cluster: GlossaryClusterId;
     length: number;
-    tier: 'magisterial' | 'mixed';
+    tier: 'magisterial' | 'mixed' | 'scriptural';
   }>;
   clusters: Array<{ id: GlossaryClusterId; count: number }>;
 }
@@ -268,12 +268,69 @@ if (hasChains) ren.push({ id: 'chains', label: 'Chaînes' });
 **v1**
 Extraction hors ligne · génération des titres · route de revue · les 148 chaînes revues · section `/chaines` · sous-onglet du study panel · attribution de la source.
 
-**Hors périmètre (v2)**
-Chaînes entre chaînes · signets utilisateur · intégration à la recherche · édition fine des membres (fusion, scission, réordonnancement manuel) · augmentation de la couverture au-delà de 16 %.
+**Hors périmètre de la v1**
+Chaînes entre chaînes · signets utilisateur · intégration à la recherche · édition fine des membres (fusion, scission, réordonnancement manuel).
+
+La **passe scripturaire** fait l'objet du §12 : c'est une phase 2 mesurée et retenue, non un simple report.
 
 ---
 
-## 12. Décisions arrêtées
+## 12. Phase 2 — passe scripturaire
+
+Sonde menée le 2026-09-02, après la v1. Elle répond à une question que la v1 ne pouvait pas poser : les 2 chaînes scripturaires du §3.4 sont un **accident de la barrière thématique**, non une mesure de ce que l'Écriture peut produire.
+
+### 12.1 Ce qui bridait le signal
+
+L'extraction v1 est doublement fermée aux liens scripturaires :
+
+1. Chaque chaîne est construite **à l'intérieur** d'un thème ; seuls les paragraphes déjà étiquetés participent.
+2. La sélection gloutonne préfère les arêtes de poids 6 (`cross_ref`), et l'élagage `top 2` trie sur le maillon le plus faible — à égalité, une chaîne magistérielle gagne toujours.
+
+Une chaîne scripturaire ne pouvait donc émerger que là où aucune chaîne magistérielle n'était disponible dans le même thème.
+
+### 12.2 Protocole
+
+Barrière thématique retirée, terme `cross_ref` retiré du graphe : **seule l'Écriture peut former une arête** (verset cité en commun, ou versets liés par le jeu de renvois). Même machinerie sélection-puis-ordonnancement qu'au §3.2, amorcée globalement par degré pondéré au lieu d'être parcourue thème par thème.
+
+Graphe scripturaire seul : **1 055 nœuds, 4 424 arêtes → 157 chaînes.**
+
+| | v1 (148) | Passe scripturaire (157) | Union |
+| --- | --- | --- | --- |
+| Paragraphes couverts | 470 (16 %) | 726 | **884 (31 %)** |
+| Longueur moyenne | 5,1 | 6,7 | |
+| Dérive | 11 % | 22 % | |
+
+414 des 726 paragraphes ne sont touchés par aucune des 148. Seules 7 chaînes sont *intégralement* nouvelles, mais 97 sont majoritairement nouvelles : le motif dominant est que l'Écriture **transite par des paragraphes déjà connus pour atteindre un point que le graphe des renvois ne peut pas joindre**.
+
+La qualité est au rendez-vous. Exemple, en ordre de parcours :
+
+> §645 le Ressuscité reconnu au toucher → §1094 l'harmonie des deux Testaments dans la catéchèse pascale → §1347 « n'est-ce pas là le mouvement même du repas pascal » → §1329 la Cène
+
+Emmaüs jusqu'à l'Eucharistie, quatre pas, qu'aucun `cross_ref` du CEC n'aurait trouvés.
+
+### 12.3 Trois obstacles mesurés
+
+**Aucun seuil de qualité n'existe.** Même falaise que la sonde de seuil initiale : `maillon faible ≥ 8` fait tomber 157 chaînes à 32 et la couverture à 146 paragraphes. Il n'y a pas de palier. L'élagage de queue et la lecture humaine restent les seuls filtres — et la dérive est double de celle de la v1, donc **la revue travaille plus par chaîne, pas moins**.
+
+**Ces chaînes n'appartiennent pas aux thèmes.** 87 % des membres portent une étiquette thématique, mais **24 % seulement des chaînes ont un thème partagé par la moitié de leurs membres**. C'est la leçon du §4 sous une forme plus dure : une chaîne scripturaire traverse le vocabulaire thématique par construction. L'affectation de grappe du §7.1 cesse d'être une confirmation et devient **l'acte substantiel de la revue** — il ne s'agit plus de valider une grappe suggérée mais de forger l'identité de la chaîne.
+
+**L'Écriture ne rattrape pas les orphelins.** Sur les 598 paragraphes sans thème ni renvoi, **102 seulement citent l'Écriture**, et 52 finissent dans une chaîne. Les 496 restants ne citent rien et ne sont étiquetés de rien : ils sont hors d'atteinte de toute variante de cette méthode.
+
+### 12.4 Correctif préalable
+
+Le balayage du poids d'arête minimal s'est révélé **totalement plat** (2, 3 et 4 donnent des résultats identiques) : les poids scripturaires sont des **cumuls de versets partagés** — ils montent à 92 — et non l'échelle 6 / 4 / 1 du §3.1. Le paramètre n'a jamais mordu.
+
+**Normaliser le poids par le nombre de versets partagés avant de construire cette passe.** Sans quoi les seuils du §3.3 n'ont aucun sens dans ce régime.
+
+### 12.5 Décision
+
+La passe scripturaire est **une seconde passe d'extraction dans le même pipeline**, non une nouvelle section : même forme de données, même route de revue, même groupement `/chaines`, `tier: 'scriptural'`. Le §13.9 la couvre déjà — le rang étiquette, il ne filtre pas.
+
+**Elle vient après la livraison des 148.** Elle double approximativement la charge de revue (148 → ~305) à coût unitaire *supérieur*, puisqu'il faut forger une grappe au lieu d'en confirmer une. Les 148 valident d'abord la route de revue et la section ; la passe scripturaire suit, quand le flux de travail est éprouvé et que le coût réel d'une revue est connu en minutes.
+
+---
+
+## 13. Décisions arrêtées
 
 1. **Ordre de parcours, jamais l'ordre numérique.** Un index par chaînes se parcourt de maillon en maillon ; l'ordre doit garantir un lien réel entre voisins.
 2. **Gel à l'approbation.** Stabilité des URL et du travail de revue, contre non-amélioration des chaînes approuvées.
@@ -284,11 +341,12 @@ Chaînes entre chaînes · signets utilisateur · intégration à la recherche �
 7. **Le titre ne vient jamais du thème**, toujours des paragraphes membres.
 8. **L'extraction ne tourne pas au build.**
 9. **La revue humaine est l'unique porte de publication.** Le rang de provenance est une étiquette affichée au lecteur, jamais un filtre automatique : filtrer sur la provenance en plus de la revue reviendrait à doubler la porte avec le moins bon des deux critères, et à écarter des chaînes avant même de les avoir lues.
+10. **La passe scripturaire est une phase 2, pas une v1 élargie.** Elle est mesurée (§12) et retenue, mais elle double la charge de revue à coût unitaire supérieur ; les 148 doivent avoir éprouvé la route de revue avant qu'elle démarre.
 
 ---
 
-## 13. Points ouverts
+## 14. Points ouverts
 
 - **Licence et formulation exacte de l'attribution** du jeu de renvois — à fixer avec son auteur avant mise en ligne. Seul point bloquant pour la publication.
 - Couverture de 16 % : à assumer explicitement dans le texte d'introduction de la section, pour qu'une absence de chaîne ne se lise pas comme un manque.
-- Les 598 paragraphes (21 %) sans thème ni renvoi resteront hors d'atteinte de toute méthode fondée sur ces signaux.
+- Sur les 598 paragraphes (21 %) sans thème ni renvoi, la passe scripturaire du §12 en récupère 52. Les **496 restants ne citent rien et ne sont étiquetés de rien** : ils sont hors d'atteinte de toute méthode fondée sur ces signaux, quelle qu'en soit la version.
