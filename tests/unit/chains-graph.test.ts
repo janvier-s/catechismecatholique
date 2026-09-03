@@ -5,7 +5,7 @@ import type { CrossRefIndex } from '../../scripts/chains/verses.ts';
 const NO_XREFS: CrossRefIndex = new Map();
 
 function para(cross_refs: string[] = [], refs: string[] = []) {
-	return { cross_refs, bible_refs: refs.map((text) => ({ text })) };
+	return { cross_refs, verse_refs: refs };
 }
 
 describe('buildGraph', () => {

@@ -50,7 +50,7 @@ Between **Task 7** and **Task 8** sits the human review pass — reading and app
 | --- | --- |
 | `types.ts` | Shared extractor types: `Edge`, `Candidate`, `ChainRecord` |
 | `book-codes.ts` | French CEC sigla → friar-dataset book codes. Home of the `Sg` trap. |
-| `verses.ts` | Parse `bible_refs` into verse keys; expand a paragraph's verse set through the cross-ref dataset |
+| `verses.ts` | Parse reference strings (`bible_refs` **and** bible-typed `magisterial_refs`) into verse keys; expand a paragraph's verse set through the cross-ref dataset |
 | `graph.ts` | Build the weighted undirected graph from the three signals |
 | `order.ts` | Exact Held–Karp max-weight Hamiltonian path, lexicographic objective |
 | `select.ts` | Greedy member selection, decay trim, Jaccard dedupe, per-theme pruning |
@@ -355,6 +355,18 @@ export type VerseKey = string;
 // pinpoint; expanding it in full would flood the graph with weak edges.
 const MAX_SPAN = 40;
 
+// AMENDED after implementation. The sketch below anchored at `^` and matched
+// a generic `[A-Za-zÀ-ÿ]+` as the book, which handles `bible_refs` but drops
+// every reference wrapped in prose -- `voir Jn 14:26` parses `voir` as the
+// book. That matters because the bible-typed entries of `magisterial_refs`
+// are a second, required source (see §2 of the spec): 46 paragraphs, CEC 302
+// among them, have an empty `bible_refs` and carry their only scriptural
+// reference in a citation block. Shipped instead: a scan anchored on the 68
+// known sigla longest-first, returning every reference in the string, with
+// bare verses in one-chapter books (`Jude 3`) read as chapter 1 and
+// chapter-only gestures (`Ga 5`, `Ep 5:21-6`) dropped. Corpus after the
+// change: 1 231 paragraphs, 7 935 distinct verses (was 1 184 / 7 645).
+// See `scripts/chains/verses.ts` for the shipped source.
 const REF_RE = /^\s*((?:[1-3]\s*)?[A-Za-zÀ-ÿ]+)\s*(\d+)\s*[:,]\s*(\d+)(?:\s*-\s*(\d+))?/;
 
 /** Parse one `bible_refs` string into canonical verse keys. */
@@ -452,7 +464,7 @@ whole section behind a green build."
 **Interfaces:**
 - Consumes: `parseBibleRef`, `expandVerses`, `CrossRefIndex`, `VerseKey` from Task 2.
 - Produces:
-  - `interface GraphInput { paragraphs: Map<number, { cross_refs: string[]; bible_refs: { text: string }[] }>; crossRefIndex: CrossRefIndex }`
+  - `interface GraphInput { paragraphs: Map<number, { cross_refs: string[]; verse_refs: string[] }>; crossRefIndex: CrossRefIndex }`
   - `interface Graph { adj: Map<number, Map<number, number>>; weight(a: number, b: number): number; neighbours(n: number): number[]; degree(n: number): number; nodes(): number[] }`
   - `buildGraph(input: GraphInput): Graph`
   - Constants `W_CROSS_REF = 6`, `W_DIRECT_VERSE = 4`, `W_LINKED_VERSE = 1`, `MAX_VERSE_GROUP = 12`.
@@ -468,7 +480,7 @@ import type { CrossRefIndex } from '../../scripts/chains/verses.ts';
 const NO_XREFS: CrossRefIndex = new Map();
 
 function para(cross_refs: string[] = [], refs: string[] = []) {
-	return { cross_refs, bible_refs: refs.map((text) => ({ text })) };
+	return { cross_refs, verse_refs: refs };
 }
 
 describe('buildGraph', () => {
@@ -638,7 +650,7 @@ export const W_LINKED_VERSE = 1;
 export const MAX_VERSE_GROUP = 12;
 
 export interface GraphInput {
-	paragraphs: Map<number, { cross_refs: string[]; bible_refs: { text: string }[] }>;
+	paragraphs: Map<number, { cross_refs: string[]; verse_refs: string[] }>;
 	crossRefIndex: CrossRefIndex;
 }
 
@@ -692,7 +704,7 @@ export function buildGraph({ paragraphs, crossRefIndex }: GraphInput): Graph {
 	const direct = new Map<number, Set<VerseKey>>();
 	for (const [n, p] of paragraphs) {
 		const set = new Set<VerseKey>();
-		for (const ref of p.bible_refs) for (const v of parseBibleRef(ref.text)) set.add(v);
+		for (const ref of p.verse_refs) for (const v of parseBibleRef(ref)) set.add(v);
 		if (set.size > 0) direct.set(n, set);
 	}
 	const expanded = new Map<number, Set<VerseKey>>();
@@ -746,6 +758,13 @@ sponges."
 ## Task 4: Held–Karp walk ordering
 
 The heart of the system. A chain is a path, so the order it is read in must be one where every consecutive pair is genuinely linked. Maximising total weight alone permits an excellent chain with one broken step in the middle; maximising the **weakest link first** is what guarantees no step is a jump.
+
+> **AMENDED after implementation — see `scripts/chains/order.ts` for the shipped source.** Two defects in the reference implementation below were found and fixed during execution; both are load-bearing, because member order freezes at approval and cannot be corrected afterwards.
+>
+> 1. **The DP was not exact.** Keeping one state per `(mask, last)` chosen by the lexicographic comparator is invalid pruning: a state with a higher `minEdge` but lower `total` can win the slot, and then a later shared edge clamps both candidates to the same `minEdge`, at which point the discarded higher `total` should have won. Fixed by **bottleneck-then-weight threshold decomposition** — for each distinct edge weight `t >= minEdge` descending, run a *total-only* Held–Karp over edges `>= t`. Maximising one additive quantity is correctly prunable, so each sub-DP is textbook-exact, and for the largest `t` admitting a path of length `>= minLen` its maximum-total member is the lexicographic optimum. Found by fuzzing against a brute-force oracle; every unit test passed before the fix.
+> 2. **Orientation was under-determined.** On an undirected graph a path and its reverse score identically, so the winner depended on iteration order. Fixed by a **lexicographic tie-break on the reconstructed path**, third in precedence after `minEdge` and `total`.
+>
+> The seeded property test against an exhaustive oracle (`mulberry32`, 200 trials, n 4–7) and a regression test pinning the counterexample are both required, not optional.
 
 **Files:**
 - Create: `scripts/chains/order.ts`
@@ -1406,7 +1425,29 @@ describe('loadCorpus', () => {
 		);
 		const { paragraphs, texts } = loadCorpus(dir);
 		expect(paragraphs.get(1)!.cross_refs).toEqual(['2']);
+		expect(paragraphs.get(1)!.verse_refs).toEqual(['Jn 3:16']);
 		expect(texts.get(1)).toBe('Dieu est amour.');
+	});
+
+	// CEC 302 in miniature: the only bible reference sits in a citation
+	// block, and `magisterial_refs` also carries non-bible entries.
+	it('merges bible-typed magisterial_refs into verse_refs', () => {
+		const dir = mkdtempSync(join(tmpdir(), 'paras-'));
+		writeFileSync(
+			join(dir, '302.json'),
+			JSON.stringify({
+				corpus: 'ccc',
+				number: 302,
+				text_html: '<span>La création.</span>',
+				cross_refs: [],
+				bible_refs: [],
+				magisterial_refs: [
+					{ type: 'bible', raw: 'Sg 8:1', idx: 1 },
+					{ type: 'ccc', raw: '301', idx: 2 }
+				]
+			})
+		);
+		expect(loadCorpus(dir).paragraphs.get(302)!.verse_refs).toEqual(['Sg 8:1']);
 	});
 
 	it('strips markup and paragraph markers from the plain text', () => {
@@ -1473,7 +1514,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '../..');
 
 export interface Corpus {
-	paragraphs: Map<number, { cross_refs: string[]; bible_refs: { text: string }[] }>;
+	paragraphs: Map<number, { cross_refs: string[]; verse_refs: string[] }>;
 	texts: Map<number, string>;
 }
 
@@ -1484,9 +1525,19 @@ export function loadCorpus(dir: string): Corpus {
 		const raw = JSON.parse(readFileSync(join(dir, file), 'utf8'));
 		if (raw?.number == null) continue;
 		const n = Number(raw.number);
+		// Both reference fields, merged. `magisterial_refs` carries the
+		// references cited inside citation blocks and is not optional: 46
+		// paragraphs (CEC 302 among them, citing `Sg 8, 1`) have an empty
+		// `bible_refs` and would otherwise take no scriptural edge at all.
+		// Entries of other types (`ccc`, `source`, ...) are not verses.
 		paragraphs.set(n, {
 			cross_refs: raw.cross_refs ?? [],
-			bible_refs: raw.bible_refs ?? []
+			verse_refs: [
+				...(raw.bible_refs ?? []).map((r: { text: string }) => r.text),
+				...(raw.magisterial_refs ?? [])
+					.filter((r: { type: string }) => r.type === 'bible')
+					.map((r: { raw: string }) => r.raw)
+			]
 		});
 		texts.set(
 			n,

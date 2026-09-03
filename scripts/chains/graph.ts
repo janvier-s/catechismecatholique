@@ -10,7 +10,11 @@ export const W_LINKED_VERSE = 1;
 export const MAX_VERSE_GROUP = 12;
 
 export interface GraphInput {
-	paragraphs: Map<number, { cross_refs: string[]; bible_refs: { text: string }[] }>;
+	// `verse_refs` is every reference string the paragraph carries, from
+	// `bible_refs` and from the bible-typed entries of `magisterial_refs`
+	// alike -- the loader merges the two, since a reference cited inside a
+	// citation block counts exactly as much as one in the body.
+	paragraphs: Map<number, { cross_refs: string[]; verse_refs: string[] }>;
 	crossRefIndex: CrossRefIndex;
 }
 
@@ -64,7 +68,7 @@ export function buildGraph({ paragraphs, crossRefIndex }: GraphInput): Graph {
 	const direct = new Map<number, Set<VerseKey>>();
 	for (const [n, p] of paragraphs) {
 		const set = new Set<VerseKey>();
-		for (const ref of p.bible_refs) for (const v of parseBibleRef(ref.text)) set.add(v);
+		for (const ref of p.verse_refs) for (const v of parseBibleRef(ref)) set.add(v);
 		if (set.size > 0) direct.set(n, set);
 	}
 	const expanded = new Map<number, Set<VerseKey>>();

@@ -22,8 +22,10 @@ Trois signaux, mesurés sur le corpus réel :
 | Signal | Couverture | Rôle |
 | --- | --- | --- |
 | `cross_refs` du CEC | 1 824 paragraphes, 2 154 arêtes uniques | lien voulu par l'auteur — le plus fort |
-| `bible_refs` partagées | 1 193 paragraphes, 4 012 références | deux paragraphes citant le même verset |
+| Références bibliques partagées | 1 231 paragraphes, 7 935 versets distincts | deux paragraphes citant le même verset |
 | Renvois bibliques catholiques | 16 587 versets, 41 425 liens | expansion transitive des versets |
+
+Les références bibliques sont lues dans **deux** champs : `bible_refs` et les entrées `type: "bible"` de `magisterial_refs`, qui portent les références citées à l'intérieur des blocs de citation. Le second champ est indispensable : 46 paragraphes — dont le 302, qui cite `Sg 8, 1` — ont un `bible_refs` vide et n'auraient sinon aucune arête scripturaire.
 
 Le troisième jeu provient d'un frère, en Belgique, attaché à l'open source, qui l'a fourni explicitement pour cet usage. Caractéristiques : 73 livres **deutérocanoniques compris** (Baruch, 1–2 Maccabées, Siracide, Sagesse, Tobie, Judith), éventail moyen de 2,5 renvois par verset (médiane 2, p90 5) — un jeu **curé**, à comparer aux ~11 de la *Treasury of Scripture Knowledge*, dont la qualité a été jugée insuffisante. 25 % des cibles sont des péricopes (`verse_end`).
 

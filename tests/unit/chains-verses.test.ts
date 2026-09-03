@@ -28,6 +28,60 @@ describe('parseBibleRef', () => {
 	it('caps a runaway range at 41 verses', () => {
 		expect(parseBibleRef('Ps 119:1-176')).toHaveLength(41);
 	});
+
+	// The shapes below all come from bible-typed `magisterial_refs`, the
+	// citation-block references. CEC 302 cites `Sg 8:1` there and has an
+	// empty `bible_refs`; before these, 46 paragraphs parsed to no verse at
+	// all and could never take a scriptural edge.
+	it('reads past a "voir" prefix', () => {
+		expect(parseBibleRef('voir Jn 14:26')).toEqual(['Jn 14:26']);
+	});
+
+	it('reads past a "voir" prefix on a numbered book', () => {
+		expect(parseBibleRef('voir 1 Co 15:26')).toEqual(['1Cor 15:26']);
+	});
+
+	it('reads a reference out of surrounding prose', () => {
+		expect(parseBibleRef('le lépreux : voir Mc 1:40-41')).toEqual(['Mk 1:40', 'Mk 1:41']);
+	});
+
+	it('reads a reference after a quotation', () => {
+		expect(parseBibleRef('« Le Verbe s’est fait chair » : Jn 1:14')).toEqual(['Jn 1:14']);
+	});
+
+	it('returns every reference in a string that carries two', () => {
+		expect(parseBibleRef('de « péchés » selon Lc 11:4 ou de « dettes » selon Mt 6:12')).toEqual([
+			'Lk 11:4',
+			'Mt 6:12'
+		]);
+	});
+
+	it('reads a bare verse in a one-chapter book as chapter 1', () => {
+		expect(parseBibleRef('2 Jn 7')).toEqual(['2Jn 1:7']);
+		expect(parseBibleRef('Jude 3')).toEqual(['Jd 1:3']);
+		expect(parseBibleRef('Phm 16')).toEqual(['Phlm 1:16']);
+	});
+
+	// A chapter gesture, not a pinpoint -- same rationale as the 41-verse cap.
+	it('drops a chapter-only reference in a multi-chapter book', () => {
+		expect(parseBibleRef('Ga 5')).toEqual([]);
+		expect(parseBibleRef('voir Rm 12-15')).toEqual([]);
+	});
+
+	// `Ep 5:21-6` ends in the next chapter; the trailing 6 is not a verse.
+	it('drops a span whose range crosses into another chapter', () => {
+		expect(parseBibleRef('Ep 5:21-6')).toEqual([]);
+	});
+
+	// `est` is a French verb before it is Esther, and `Ps` opens `Psaume`.
+	it('does not mistake prose for a sigle', () => {
+		expect(parseBibleRef('ce qui est 3 fois dit')).toEqual([]);
+		expect(parseBibleRef('Psaume 23 chanté')).toEqual([]);
+	});
+
+	it('does not report the same verse twice', () => {
+		expect(parseBibleRef('Jn 3:16, voir Jn 3:16')).toEqual(['Jn 3:16']);
+	});
 });
 
 describe('loadCrossRefIndex', () => {
