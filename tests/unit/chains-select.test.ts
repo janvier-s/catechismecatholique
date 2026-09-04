@@ -1,6 +1,6 @@
 // tests/unit/chains-select.test.ts
 import { describe, it, expect } from 'vitest';
-import { selectMembers, trimTail, tierOf, buildCandidates, PARAMS } from '../../scripts/chains/select.ts';
+import { selectMembers, trimWeakEnd, tierOf, buildCandidates, PARAMS } from '../../scripts/chains/select.ts';
 import type { Graph } from '../../scripts/chains/graph.ts';
 
 function graphOf(edges: Record<string, number>): Graph {
@@ -53,20 +53,30 @@ describe('selectMembers', () => {
 	});
 });
 
-describe('trimTail', () => {
+describe('trimWeakEnd', () => {
 	it('amputates a final step far below the running mean', () => {
 		const g = graphOf({ '1|2': 20, '2|3': 20, '3|4': 20, '4|5': 2 });
-		expect(trimTail([1, 2, 3, 4, 5], g)).toEqual([1, 2, 3, 4]);
+		expect(trimWeakEnd([1, 2, 3, 4, 5], g)).toEqual([1, 2, 3, 4]);
 	});
 
 	it('keeps a final step that holds up', () => {
 		const g = graphOf({ '1|2': 20, '2|3': 20, '3|4': 20, '4|5': 18 });
-		expect(trimTail([1, 2, 3, 4, 5], g)).toEqual([1, 2, 3, 4, 5]);
+		expect(trimWeakEnd([1, 2, 3, 4, 5], g)).toEqual([1, 2, 3, 4, 5]);
 	});
 
 	it('never trims below MINLEN', () => {
 		const g = graphOf({ '1|2': 20, '2|3': 1, '3|4': 1 });
-		expect(trimTail([1, 2, 3, 4], g)).toHaveLength(PARAMS.MINLEN);
+		expect(trimWeakEnd([1, 2, 3, 4], g)).toHaveLength(PARAMS.MINLEN);
+	});
+
+	it('trims from whichever end is weaker, when bestOrder puts the bottleneck near the head', () => {
+		// bestOrder's orientation is a lexicographic tie-break, not a reading
+		// the content justifies: the walk [1,2,3,4,5,6] has its weak step
+		// (2-3) right after the MINLEN floor, so a tail-only trim can never
+		// reach it. Trimmed from the other end instead, [6,5,4,3] keeps only
+		// the strong steps.
+		const g = graphOf({ '1|2': 12, '2|3': 2, '3|4': 12, '4|5': 12, '5|6': 12 });
+		expect(trimWeakEnd([1, 2, 3, 4, 5, 6], g)).toEqual([6, 5, 4, 3]);
 	});
 });
 
@@ -81,6 +91,12 @@ describe('tierOf', () => {
 
 	it('calls a chain mixed when the steps disagree', () => {
 		expect(tierOf([6, 4, 6])).toBe('mixed');
+	});
+
+	it('refuses to label an edgeless path rather than default to magisterial', () => {
+		// [].every(...) is vacuously true, so without a guard this would
+		// silently report the strongest provenance rank for no evidence at all.
+		expect(() => tierOf([])).toThrow();
 	});
 });
 
@@ -115,6 +131,23 @@ describe('buildCandidates', () => {
 		]);
 		const out = buildCandidates(wide, graphOf(edges));
 		expect(out.length).toBeLessThanOrEqual(PARAMS.TOP_PER_THEME);
+	});
+
+	it('keeps the better of two overlapping per-theme chains, not whichever seed ran first', () => {
+		// A worse chain reachable from the highest-degree seed overlaps enough
+		// with a stronger chain from a later seed that only one can survive.
+		// Deduping in generation order would keep the first (weaker) one and
+		// throw away the better one; sorting by quality first keeps the
+		// stronger chain instead.
+		const edges: Record<string, number> = {
+			'1|5': 2, '2|3': 6, '2|5': 6, '2|6': 6, '3|8': 4, '4|8': 2, '4|11': 6,
+			'7|10': 4, '7|11': 6, '9|11': 6
+		};
+		const gg = graphOf(edges);
+		const themes = new Map([['t', { name: 'T', paragraphs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }]]);
+		const out = buildCandidates(themes, gg);
+		expect(out.some((c) => c.path.join(',') === '1,5,2,3,8')).toBe(false);
+		expect(out.some((c) => c.path.join(',') === '5,2,3,8' && c.minEdge === 4)).toBe(true);
 	});
 
 	it('drops a global near-duplicate of an existing chain', () => {

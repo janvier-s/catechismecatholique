@@ -11,8 +11,8 @@ export const PARAMS = {
 	/** Keep extending while the next step holds at least this share of the running mean. */
 	DECAY: 0.5,
 	TOP_PER_THEME: 2,
-	JACCARD_LOCAL: 0.6,
-	JACCARD_GLOBAL: 0.75
+	OVERLAP_LOCAL: 0.6,
+	OVERLAP_GLOBAL: 0.75
 } as const;
 
 /** Already-used paragraphs stay eligible but are discounted, so chains spread. */
@@ -62,7 +62,7 @@ export function selectMembers(
 }
 
 /**
- * Cut a weak tail off a walk.
+ * Cut a weak tail off a walk, scanning from the given end.
  *
  * Measured on the corpus, this does *not* reduce drift on its own — drift sat
  * at 17-23% for every decay value tried. Its real job is to amputate a single
@@ -70,7 +70,7 @@ export function selectMembers(
  * weakest link 3 before, 8 after). The per-theme pruning is what carries the
  * drift reduction.
  */
-export function trimTail(path: number[], g: Graph): number[] {
+function trimOneEnd(path: number[], g: Graph): number[] {
 	const edges = pathEdges(path, g);
 	if (edges.length === 0) return path;
 
@@ -86,14 +86,66 @@ export function trimTail(path: number[], g: Graph): number[] {
 	return path.slice(0, Math.max(keep, Math.min(PARAMS.MINLEN, path.length)));
 }
 
+function lexLess(a: number[], b: number[]): boolean {
+	for (let i = 0; i < a.length && i < b.length; i++) {
+		if (a[i] !== b[i]) return a[i]! < b[i]!;
+	}
+	return a.length < b.length;
+}
+
+/**
+ * Trim the weaker end of a walk.
+ *
+ * `bestOrder`'s orientation is a lexicographic canonical tie-break, not a
+ * reading the content justifies (spec §3.2) — a mid-path bottleneck can just
+ * as easily land near the head as the tail. Trimming only the tail then hits
+ * the MINLEN floor while the bottleneck is still inside the kept span,
+ * amputating the good steps behind it and keeping the weak one. Trimming
+ * both orientations and keeping the better result fixes that regardless of
+ * which way `bestOrder` happened to point the walk.
+ */
+export function trimWeakEnd(path: number[], g: Graph): number[] {
+	if (path.length < 2) return path;
+
+	const forward = trimOneEnd(path, g);
+	const backward = trimOneEnd([...path].reverse(), g);
+
+	const fq = toCandidateQuality(forward, g);
+	const bq = toCandidateQuality(backward, g);
+
+	if (fq.minEdge !== bq.minEdge) return fq.minEdge > bq.minEdge ? forward : backward;
+	if (fq.meanEdge !== bq.meanEdge) return fq.meanEdge > bq.meanEdge ? forward : backward;
+	if (forward.length !== backward.length) return forward.length > backward.length ? forward : backward;
+	return lexLess(forward, backward) ? forward : backward;
+}
+
+function toCandidateQuality(path: number[], g: Graph): { minEdge: number; meanEdge: number } {
+	const edges = pathEdges(path, g);
+	return {
+		minEdge: Math.min(...edges),
+		meanEdge: edges.reduce((a, b) => a + b, 0) / edges.length
+	};
+}
+
 /** Provenance rank. A label for the reader — never a filter (spec décision 9). */
 export function tierOf(edges: number[]): Tier {
+	// `[].every(...)` is vacuously true, which would otherwise report the
+	// strongest rank — magisterial — for a path with no evidence at all.
+	if (edges.length === 0) throw new Error('tierOf: cannot rank a chain with no edges');
 	const all = edges.every((w) => w >= W_CROSS_REF);
 	if (all) return 'magisterial';
 	const none = edges.every((w) => w < W_CROSS_REF);
 	return none ? 'scriptural' : 'mixed';
 }
 
+/**
+ * Overlap coefficient — |A ∩ B| / min(|A|, |B|) — deliberately not Jaccard
+ * (|A ∩ B| / |A ∪ B|). Chains are paths of very unequal length (4-10), and
+ * the redundancy that matters here is containment: a short chain wholly
+ * inside a longer one. That scores 1.0 under overlap, which is what a
+ * dedupe should catch, but only ~0.4 under Jaccard, which would let a chain
+ * the reader has already read end to end resurface under a second theme.
+ */
 function overlap(a: number[], b: number[]): number {
 	const setA = new Set(a);
 	const shared = b.filter((x) => setA.has(x)).length;
@@ -136,22 +188,32 @@ export function buildCandidates(
 		};
 		const seeds = [...scope].sort((a, b) => inThemeDegree(b) - inThemeDegree(a) || a - b);
 
+		// Generate every candidate this theme's seeds reach *before* deduping,
+		// so the survivor of a near-duplicate pair is picked by quality rather
+		// than by which seed happened to run first — the same reason the
+		// global pass below sorts before it dedupes. `used` is marked for
+		// every generated candidate, survivor or not: the reuse discount is
+		// about where a walk has already been, not about what got published.
 		const used = new Set<number>();
-		const local: Candidate[] = [];
+		const generated: Candidate[] = [];
 		for (const seed of seeds) {
-			if (used.has(seed) && local.length > 0) continue;
+			if (used.has(seed)) continue;
 			const members = selectMembers(seed, scope, g, used);
 			if (members.length < PARAMS.MINLEN) continue;
 			const ordered = bestOrder(members, g, { minEdge: PARAMS.MINEDGE, minLen: PARAMS.MINLEN });
 			if (!ordered) continue;
-			const path = trimTail(ordered, g);
+			const path = trimWeakEnd(ordered, g);
 			if (path.length < PARAMS.MINLEN) continue;
-			if (local.some((c) => overlap(c.path, path) > PARAMS.JACCARD_LOCAL)) continue;
 			for (const p of path) used.add(p);
-			local.push(toCandidate(slug, theme.name, path, g));
+			generated.push(toCandidate(slug, theme.name, path, g));
 		}
 
-		local.sort(byQuality);
+		generated.sort(byQuality);
+		const local: Candidate[] = [];
+		for (const c of generated) {
+			if (local.some((k) => overlap(k.path, c.path) > PARAMS.OVERLAP_LOCAL)) continue;
+			local.push(c);
+		}
 		pooled.push(...local.slice(0, PARAMS.TOP_PER_THEME));
 	}
 
@@ -159,7 +221,7 @@ export function buildCandidates(
 	// always the stronger chain.
 	const kept: Candidate[] = [];
 	for (const c of [...pooled].sort(byQuality)) {
-		if (kept.some((k) => overlap(k.path, c.path) > PARAMS.JACCARD_GLOBAL)) continue;
+		if (kept.some((k) => overlap(k.path, c.path) > PARAMS.OVERLAP_GLOBAL)) continue;
 		kept.push(c);
 	}
 	return kept;
