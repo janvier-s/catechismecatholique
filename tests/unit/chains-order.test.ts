@@ -16,6 +16,9 @@ function graphOf(edges: Record<string, number>): Graph {
 	return {
 		adj,
 		weight: (a, b) => adj.get(a)?.get(b) ?? 0,
+		// Ordering is a function of weight alone; link kinds belong to the
+		// provenance rank and are never read here.
+		kinds: () => new Set(),
 		neighbours: (n) => [...(adj.get(n)?.keys() ?? [])].sort((a, b) => a - b),
 		degree: (n) => adj.get(n)?.size ?? 0,
 		nodes: () => [...adj.keys()].sort((a, b) => a - b)
@@ -176,6 +179,7 @@ function randomGraph(rand: () => number, n: number, edgeProb: number, maxWeight:
 	return {
 		adj,
 		weight: (a, b) => adj.get(a)?.get(b) ?? 0,
+		kinds: () => new Set(),
 		neighbours: (m) => [...(adj.get(m)?.keys() ?? [])].sort((a, b) => a - b),
 		degree: (m) => adj.get(m)?.size ?? 0,
 		nodes: () => [...adj.keys()].sort((a, b) => a - b)

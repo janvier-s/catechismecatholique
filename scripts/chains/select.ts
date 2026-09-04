@@ -1,8 +1,7 @@
 // scripts/chains/select.ts
 import type { Graph } from './graph.ts';
-import { W_CROSS_REF } from './graph.ts';
 import { bestOrder, pathEdges } from './order.ts';
-import type { Candidate, Tier } from './types.ts';
+import type { Candidate, LinkKind, Tier } from './types.ts';
 
 export const PARAMS = {
 	MINLEN: 4,
@@ -128,15 +127,31 @@ function toCandidateQuality(path: number[], g: Graph): { minEdge: number; meanEd
 	};
 }
 
-/** Provenance rank. A label for the reader — never a filter (spec décision 9). */
-export function tierOf(edges: number[]): Tier {
+/** The link kinds of each consecutive step along a walk. */
+function pathKinds(path: number[], g: Graph): Set<LinkKind>[] {
+	const out: Set<LinkKind>[] = [];
+	for (let i = 0; i + 1 < path.length; i++) out.push(g.kinds(path[i]!, path[i + 1]!));
+	return out;
+}
+
+/**
+ * Provenance rank, from the *nature* of each step. A label for the reader —
+ * never a filter (spec décision 9), and never a function of edge weight.
+ *
+ * Weight is not a proxy for provenance: `bump` sums 4 per directly shared
+ * verse, 1 per linked verse and 6 per CEC cross-ref into one number, so a
+ * purely scriptural pair sharing two verses weighs 8 and passes any
+ * cross-ref threshold. Ranking on weight labelled 75 of 85 published chains
+ * "magistérielle" — i.e. told the reader every link was a cross-reference of
+ * the Catechism itself — when 343 of 508 steps had no cross-ref at all.
+ */
+export function tierOf(steps: Set<LinkKind>[]): Tier {
 	// `[].every(...)` is vacuously true, which would otherwise report the
 	// strongest rank — magisterial — for a path with no evidence at all.
-	if (edges.length === 0) throw new Error('tierOf: cannot rank a chain with no edges');
-	const all = edges.every((w) => w >= W_CROSS_REF);
-	if (all) return 'magisterial';
-	const none = edges.every((w) => w < W_CROSS_REF);
-	return none ? 'scriptural' : 'mixed';
+	if (steps.length === 0) throw new Error('tierOf: cannot rank a chain with no edges');
+	if (steps.every((k) => k.has('cross-ref'))) return 'magisterial';
+	if (steps.every((k) => !k.has('cross-ref'))) return 'scriptural';
+	return 'mixed';
 }
 
 /**
@@ -162,7 +177,7 @@ function toCandidate(themeSlug: string, themeName: string, path: number[], g: Gr
 		edges,
 		minEdge: Math.min(...edges),
 		meanEdge: edges.reduce((a, b) => a + b, 0) / edges.length,
-		tier: tierOf(edges)
+		tier: tierOf(pathKinds(path, g))
 	};
 }
 

@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-09-04T06:41:06.583Z",
+	"generatedAt": "2026-09-04T06:51:06.084Z",
 	"params": {
 		"MINLEN": 4,
 		"MAXLEN": 10,
@@ -26,7 +26,7 @@
 			],
 			"minEdge": 71,
 			"meanEdge": 127,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "pauvres",
@@ -44,7 +44,7 @@
 			],
 			"minEdge": 50,
 			"meanEdge": 74.66666666666667,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "jesus-christ",
@@ -62,7 +62,7 @@
 			],
 			"minEdge": 30,
 			"meanEdge": 39.333333333333336,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "jesus-christ",
@@ -80,7 +80,7 @@
 			],
 			"minEdge": 23,
 			"meanEdge": 31.333333333333332,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "mort",
@@ -98,7 +98,7 @@
 			],
 			"minEdge": 19,
 			"meanEdge": 21.666666666666668,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "royaume-de-dieu",
@@ -116,7 +116,7 @@
 			],
 			"minEdge": 17,
 			"meanEdge": 47.666666666666664,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "mort",
@@ -134,7 +134,7 @@
 			],
 			"minEdge": 17,
 			"meanEdge": 28.666666666666668,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "monde",
@@ -154,7 +154,7 @@
 			],
 			"minEdge": 16,
 			"meanEdge": 18.75,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "monde",
@@ -172,7 +172,7 @@
 			],
 			"minEdge": 15,
 			"meanEdge": 19.666666666666668,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "createur",
@@ -190,7 +190,7 @@
 			],
 			"minEdge": 15,
 			"meanEdge": 17.666666666666668,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "alliance",
@@ -208,7 +208,7 @@
 			],
 			"minEdge": 14,
 			"meanEdge": 19.666666666666668,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "alliance",
@@ -228,7 +228,7 @@
 			],
 			"minEdge": 11,
 			"meanEdge": 21.5,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "royaume-de-dieu",
@@ -246,7 +246,7 @@
 			],
 			"minEdge": 11,
 			"meanEdge": 18,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "commandement",
@@ -270,7 +270,7 @@
 			],
 			"minEdge": 11,
 			"meanEdge": 14.833333333333334,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "prophete",
@@ -288,7 +288,7 @@
 			],
 			"minEdge": 10,
 			"meanEdge": 19.666666666666668,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "homme",
@@ -310,7 +310,7 @@
 			],
 			"minEdge": 10,
 			"meanEdge": 14,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "createur",
@@ -328,7 +328,7 @@
 			],
 			"minEdge": 10,
 			"meanEdge": 12.666666666666666,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "signes",
@@ -346,7 +346,7 @@
 			],
 			"minEdge": 10,
 			"meanEdge": 11.666666666666666,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "souffrance",
@@ -366,7 +366,7 @@
 			],
 			"minEdge": 9,
 			"meanEdge": 15.75,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "connaitre-dieu",
@@ -384,7 +384,7 @@
 			],
 			"minEdge": 9,
 			"meanEdge": 12.666666666666666,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "sacrifice",
@@ -402,7 +402,7 @@
 			],
 			"minEdge": 9,
 			"meanEdge": 11.666666666666666,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "connaitre-dieu",
@@ -420,7 +420,7 @@
 			],
 			"minEdge": 9,
 			"meanEdge": 11,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "patience-de-dieu",
@@ -438,7 +438,7 @@
 			],
 			"minEdge": 8,
 			"meanEdge": 57,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "prochain",
@@ -456,7 +456,7 @@
 			],
 			"minEdge": 8,
 			"meanEdge": 39,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "pauvres",
@@ -474,7 +474,7 @@
 			],
 			"minEdge": 8,
 			"meanEdge": 34.333333333333336,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "sacrifice",
@@ -492,7 +492,7 @@
 			],
 			"minEdge": 8,
 			"meanEdge": 16.333333333333332,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "apotre",
@@ -518,7 +518,7 @@
 			],
 			"minEdge": 8,
 			"meanEdge": 10.714285714285714,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "accueil-accueillir",
@@ -536,7 +536,7 @@
 			],
 			"minEdge": 8,
 			"meanEdge": 10.666666666666666,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "lumiere",
@@ -556,7 +556,7 @@
 			],
 			"minEdge": 8,
 			"meanEdge": 10.25,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "fils-de-dieu",
@@ -578,7 +578,7 @@
 			],
 			"minEdge": 7,
 			"meanEdge": 19,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "souffrance",
@@ -596,7 +596,7 @@
 			],
 			"minEdge": 7,
 			"meanEdge": 18,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "peche",
@@ -616,7 +616,7 @@
 			],
 			"minEdge": 7,
 			"meanEdge": 12.25,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "bapteme",
@@ -634,7 +634,7 @@
 			],
 			"minEdge": 7,
 			"meanEdge": 11,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "dieu",
@@ -652,7 +652,7 @@
 			],
 			"minEdge": 7,
 			"meanEdge": 10.666666666666666,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "bapteme",
@@ -670,7 +670,7 @@
 			],
 			"minEdge": 7,
 			"meanEdge": 10.333333333333334,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "fils-de-dieu",
@@ -690,7 +690,7 @@
 			],
 			"minEdge": 7,
 			"meanEdge": 10.25,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "volonte-de-dieu",
@@ -708,7 +708,7 @@
 			],
 			"minEdge": 7,
 			"meanEdge": 8.333333333333334,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "jeune",
@@ -726,7 +726,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 44.666666666666664,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "prophete",
@@ -744,7 +744,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 32.333333333333336,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "joseph",
@@ -762,7 +762,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 21.666666666666668,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "coeur",
@@ -780,7 +780,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 20.666666666666668,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "loi",
@@ -798,7 +798,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 20,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "combat",
@@ -820,7 +820,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 19,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "marie",
@@ -856,7 +856,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 15,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "beatitudes",
@@ -874,7 +874,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 14.333333333333334,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "force",
@@ -892,7 +892,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 14.333333333333334,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "enfant",
@@ -910,7 +910,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 13.666666666666666,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "dieu",
@@ -930,7 +930,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 12.75,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "charite",
@@ -948,7 +948,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 12.666666666666666,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "homme",
@@ -968,7 +968,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 12.25,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "nature",
@@ -986,7 +986,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 12,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "obeissance",
@@ -1004,7 +1004,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 12,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "sagesse",
@@ -1022,7 +1022,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 12,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "nature",
@@ -1040,7 +1040,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 11.666666666666666,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "pierre",
@@ -1058,7 +1058,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 11,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "joie",
@@ -1076,7 +1076,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 10.666666666666666,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "redemption",
@@ -1094,7 +1094,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 10.666666666666666,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "eglise",
@@ -1114,7 +1114,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 10.5,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "corps-du-christ",
@@ -1132,7 +1132,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 10.333333333333334,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "coeur",
@@ -1150,7 +1150,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 10,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "annonce-de-levangile",
@@ -1168,7 +1168,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 8.666666666666666,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "sacrement",
@@ -1186,7 +1186,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 8.666666666666666,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "ange",
@@ -1210,7 +1210,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 8.5,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "dignite",
@@ -1228,7 +1228,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 8,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "memoire",
@@ -1246,7 +1246,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 8,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "prochain",
@@ -1266,7 +1266,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 7.75,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "foi",
@@ -1288,7 +1288,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 7.4,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "revelation",
@@ -1306,7 +1306,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 7.333333333333333,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "saintete",
@@ -1324,7 +1324,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 7.333333333333333,
-			"tier": "magisterial"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "amour",
@@ -1344,7 +1344,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 7,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "combat",
@@ -1388,7 +1388,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 6.666666666666667,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "adam",
@@ -1406,7 +1406,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 6.333333333333333,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "priere",
@@ -1424,7 +1424,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 6.333333333333333,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "liberation",
@@ -1464,7 +1464,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 6,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "mal",
@@ -1484,7 +1484,7 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 6,
-			"tier": "magisterial"
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "condition-humaine",
@@ -1628,7 +1628,7 @@
 			],
 			"minEdge": 5,
 			"meanEdge": 34,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "corps-du-christ",
@@ -1646,7 +1646,7 @@
 			],
 			"minEdge": 5,
 			"meanEdge": 21.666666666666668,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "volonte-de-dieu",
@@ -1706,7 +1706,7 @@
 			],
 			"minEdge": 5,
 			"meanEdge": 12.5,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "beatitudes",
@@ -1764,7 +1764,7 @@
 			],
 			"minEdge": 5,
 			"meanEdge": 9.2,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "mission",
@@ -1830,7 +1830,7 @@
 			],
 			"minEdge": 5,
 			"meanEdge": 7.5,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "humilite",
@@ -1868,7 +1868,7 @@
 			],
 			"minEdge": 5,
 			"meanEdge": 5.666666666666667,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "sang",
@@ -2024,7 +2024,7 @@
 			],
 			"minEdge": 4,
 			"meanEdge": 9.666666666666666,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "priere",
@@ -2042,7 +2042,7 @@
 			],
 			"minEdge": 4,
 			"meanEdge": 9.333333333333334,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "signes",
@@ -2060,7 +2060,7 @@
 			],
 			"minEdge": 4,
 			"meanEdge": 9,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "sacerdoce",
@@ -2098,7 +2098,7 @@
 			],
 			"minEdge": 4,
 			"meanEdge": 8,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "pretre",
@@ -2134,7 +2134,7 @@
 			],
 			"minEdge": 4,
 			"meanEdge": 7.666666666666667,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "sacerdoce",
@@ -2170,7 +2170,7 @@
 			],
 			"minEdge": 4,
 			"meanEdge": 7,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "ministere",
@@ -2230,7 +2230,7 @@
 			],
 			"minEdge": 4,
 			"meanEdge": 6.666666666666667,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "louange",
@@ -2248,7 +2248,7 @@
 			],
 			"minEdge": 4,
 			"meanEdge": 6.333333333333333,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "plenitude",
@@ -2284,7 +2284,7 @@
 			],
 			"minEdge": 4,
 			"meanEdge": 6,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "liturgie",
@@ -2356,7 +2356,7 @@
 			],
 			"minEdge": 3,
 			"meanEdge": 25,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "obeissance",
@@ -2392,7 +2392,7 @@
 			],
 			"minEdge": 3,
 			"meanEdge": 12.666666666666666,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "accomplissement",
@@ -2410,7 +2410,7 @@
 			],
 			"minEdge": 3,
 			"meanEdge": 10,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "gloire",
@@ -2446,7 +2446,7 @@
 			],
 			"minEdge": 3,
 			"meanEdge": 9.666666666666666,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "disciple",
@@ -2464,7 +2464,7 @@
 			],
 			"minEdge": 3,
 			"meanEdge": 7.333333333333333,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "abraham",
@@ -2506,7 +2506,7 @@
 			],
 			"minEdge": 3,
 			"meanEdge": 6.4,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "accueil-accueillir",
@@ -2560,7 +2560,7 @@
 			],
 			"minEdge": 3,
 			"meanEdge": 4.666666666666667,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "salut",
@@ -2578,7 +2578,7 @@
 			],
 			"minEdge": 3,
 			"meanEdge": 4.666666666666667,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "ecriture-sainte",
@@ -2596,7 +2596,7 @@
 			],
 			"minEdge": 2,
 			"meanEdge": 17.333333333333332,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "nom",
@@ -2614,7 +2614,7 @@
 			],
 			"minEdge": 2,
 			"meanEdge": 15.666666666666666,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "justice",
@@ -2650,7 +2650,7 @@
 			],
 			"minEdge": 2,
 			"meanEdge": 12.666666666666666,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "sang",
@@ -2668,7 +2668,7 @@
 			],
 			"minEdge": 2,
 			"meanEdge": 12.666666666666666,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "vie",
@@ -2686,7 +2686,7 @@
 			],
 			"minEdge": 2,
 			"meanEdge": 11.333333333333334,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "annonce-de-levangile",
@@ -2722,7 +2722,7 @@
 			],
 			"minEdge": 2,
 			"meanEdge": 7.333333333333333,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "resurrection-du-christ",
@@ -2740,7 +2740,7 @@
 			],
 			"minEdge": 2,
 			"meanEdge": 6,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "louange",
@@ -2776,7 +2776,7 @@
 			],
 			"minEdge": 2,
 			"meanEdge": 4,
-			"tier": "mixed"
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "sauveur",

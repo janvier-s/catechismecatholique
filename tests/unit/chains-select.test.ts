@@ -8,23 +8,42 @@ import {
 	PARAMS
 } from '../../scripts/chains/select.ts';
 import type { Graph } from '../../scripts/chains/graph.ts';
+import type { LinkKind } from '../../scripts/chains/types.ts';
 
-function graphOf(edges: Record<string, number>): Graph {
+/**
+ * Build a Graph from an explicit edge table. An entry is either a bare
+ * weight — an edge whose link kinds are irrelevant to the case at hand — or
+ * `[weight, kinds]` where the two are stated independently, which is the
+ * whole point: weight and provenance are separate facts about an edge.
+ */
+function graphOf(edges: Record<string, number | [number, LinkKind[]]>): Graph {
 	const adj = new Map<number, Map<number, number>>();
-	for (const [key, w] of Object.entries(edges)) {
+	const kindsAdj = new Map<number, Map<number, Set<LinkKind>>>();
+	for (const [key, spec] of Object.entries(edges)) {
 		const [a, b] = key.split('|').map(Number) as [number, number];
+		const [w, kinds] = typeof spec === 'number' ? [spec, []] : spec;
 		if (!adj.has(a)) adj.set(a, new Map());
 		if (!adj.has(b)) adj.set(b, new Map());
 		adj.get(a)!.set(b, w);
 		adj.get(b)!.set(a, w);
+		if (!kindsAdj.has(a)) kindsAdj.set(a, new Map());
+		if (!kindsAdj.has(b)) kindsAdj.set(b, new Map());
+		kindsAdj.get(a)!.set(b, new Set(kinds));
+		kindsAdj.get(b)!.set(a, new Set(kinds));
 	}
 	return {
 		adj,
 		weight: (a, b) => adj.get(a)?.get(b) ?? 0,
+		kinds: (a, b) => kindsAdj.get(a)?.get(b) ?? new Set(),
 		neighbours: (n) => [...(adj.get(n)?.keys() ?? [])].sort((a, b) => a - b),
 		degree: (n) => adj.get(n)?.size ?? 0,
 		nodes: () => [...adj.keys()].sort((a, b) => a - b)
 	};
+}
+
+/** One step's link kinds, as `tierOf` takes them. */
+function step(...kinds: LinkKind[]): Set<LinkKind> {
+	return new Set(kinds);
 }
 
 describe('selectMembers', () => {
@@ -88,15 +107,31 @@ describe('trimWeakEnd', () => {
 
 describe('tierOf', () => {
 	it('calls a chain magisterial when every step is a CEC cross-ref', () => {
-		expect(tierOf([6, 6, 12])).toBe('magisterial');
+		expect(tierOf([step('cross-ref'), step('cross-ref'), step('cross-ref', 'shared-verse')])).toBe(
+			'magisterial'
+		);
 	});
 
-	it('calls a chain scriptural when no step reaches cross-ref weight', () => {
-		expect(tierOf([4, 5, 4])).toBe('scriptural');
+	it('calls a chain scriptural when no step is a CEC cross-ref', () => {
+		expect(tierOf([step('shared-verse'), step('linked-verse'), step('shared-verse')])).toBe(
+			'scriptural'
+		);
 	});
 
 	it('calls a chain mixed when the steps disagree', () => {
-		expect(tierOf([6, 4, 6])).toBe('mixed');
+		expect(tierOf([step('cross-ref'), step('shared-verse'), step('cross-ref')])).toBe('mixed');
+	});
+
+	// The defect: weights accumulate, so shared verses alone carry an edge
+	// past W_CROSS_REF. Ranking on weight called this magisterial and so
+	// told the reader that the Catechism itself links these paragraphs.
+	it('does not call a heavy edge magisterial when no cross-ref built it', () => {
+		const heavyButScriptural = graphOf({
+			'1|2': [8, ['shared-verse']],
+			'2|3': [8, ['shared-verse']]
+		});
+		expect(heavyButScriptural.weight(1, 2)).toBeGreaterThan(6);
+		expect(tierOf([step('shared-verse'), step('shared-verse')])).toBe('scriptural');
 	});
 
 	it('refuses to label an edgeless path rather than default to magisterial', () => {
@@ -192,9 +227,30 @@ describe('buildCandidates', () => {
 
 	it('never drops a scriptural chain — the tier labels, it does not filter', () => {
 		const scriptural = new Map([['s', { name: 'S', paragraphs: [1, 2, 3, 4] }]]);
-		const gg = graphOf({ '1|2': 4, '2|3': 4, '3|4': 4 });
+		const gg = graphOf({
+			'1|2': [4, ['shared-verse']],
+			'2|3': [4, ['shared-verse']],
+			'3|4': [4, ['shared-verse']]
+		});
 		const out = buildCandidates(scriptural, gg);
 		expect(out).toHaveLength(1);
+		expect(out[0]!.tier).toBe('scriptural');
+	});
+
+	// The published chain that exposed the defect: theme eucharistie,
+	// [645, 1094, 1347, 1329], edges [71, 155, 155] — heavy enough to clear
+	// W_CROSS_REF many times over, and not one CEC cross-ref among the
+	// three steps. It shipped labelled "magisterial".
+	it('labels a heavy chain built with no cross-ref scriptural, not magisterial', () => {
+		const theme = new Map([['eucharistie', { name: 'Banquet - repas', paragraphs: [1, 2, 3, 4] }]]);
+		const gg = graphOf({
+			'1|2': [71, ['shared-verse', 'linked-verse']],
+			'2|3': [155, ['shared-verse', 'linked-verse']],
+			'3|4': [155, ['shared-verse', 'linked-verse']]
+		});
+		const out = buildCandidates(theme, gg);
+		expect(out).toHaveLength(1);
+		expect(out[0]!.minEdge).toBeGreaterThan(6);
 		expect(out[0]!.tier).toBe('scriptural');
 	});
 });

@@ -1,11 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import { mkdtempSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import type Anthropic from '@anthropic-ai/sdk';
 import { loadCorpus, loadThemes } from '../../scripts/chains/extract.ts';
+import { buildGraph } from '../../scripts/chains/graph.ts';
+import { tierOf } from '../../scripts/chains/select.ts';
 import { generateTitles } from '../../scripts/chains/titles.ts';
 import type { Candidate } from '../../scripts/chains/types.ts';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
 describe('loadCorpus', () => {
 	it('reads paragraphs keyed by number', () => {
@@ -60,6 +65,24 @@ describe('loadCorpus', () => {
 			})
 		);
 		expect(loadCorpus(dir).texts.get(7)).toBe('Voir et ici.');
+	});
+});
+
+// Regression, against the real corpus rather than a fixture: the first
+// published candidate (theme eucharistie) walks 645 -> 1094 -> 1347 -> 1329
+// on edges [71, 155, 155] and was labelled "magisterial", i.e. "every link
+// here is a cross-reference of the Catechism itself". None of its three
+// steps is a cross-ref; the weights are shared and linked verses.
+describe('the eucharistie chain against the shipped paragraph data', () => {
+	it('carries no CEC cross-ref between its consecutive members', () => {
+		const path = [645, 1094, 1347, 1329];
+		const { paragraphs } = loadCorpus(join(ROOT, 'static/data/cec/paragraphs'));
+		const subset = new Map(path.map((n) => [n, paragraphs.get(n)!]));
+		const g = buildGraph({ paragraphs: subset, crossRefIndex: new Map() });
+
+		const steps = path.slice(1).map((n, i) => g.kinds(path[i]!, n));
+		expect(steps.some((s) => s.has('cross-ref'))).toBe(false);
+		expect(tierOf(steps)).toBe('scriptural');
 	});
 });
 

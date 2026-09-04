@@ -134,3 +134,84 @@ describe('buildGraph', () => {
 		expect(g.neighbours(5)).toEqual([3, 9]);
 	});
 });
+
+// The weight of an edge says how strongly two paragraphs are tied; it does
+// not say *what* ties them, because weights accumulate across signals. The
+// provenance rank shown to the reader is a claim about the nature of the
+// link, so the graph records the kinds alongside the weight.
+describe('buildGraph link kinds', () => {
+	it('marks a CEC cross-ref as such', () => {
+		const g = buildGraph({
+			paragraphs: new Map([
+				[1, para(['2'])],
+				[2, para()]
+			]),
+			crossRefIndex: NO_XREFS
+		});
+		expect([...g.kinds(1, 2)]).toEqual(['cross-ref']);
+	});
+
+	it('marks a directly shared verse as a shared verse', () => {
+		const g = buildGraph({
+			paragraphs: new Map([
+				[1, para([], ['Jn 3:16'])],
+				[2, para([], ['Jn 3:16'])]
+			]),
+			crossRefIndex: NO_XREFS
+		});
+		expect([...g.kinds(1, 2)]).toEqual(['shared-verse']);
+	});
+
+	it('marks a verse shared only through the dataset as a linked verse', () => {
+		const idx: CrossRefIndex = new Map([['Jn 10:30', new Set(['Gen 1:1'])]]);
+		const g = buildGraph({
+			paragraphs: new Map([
+				[1, para([], ['Jn 10:30'])],
+				[2, para([], ['Gn 1:1'])]
+			]),
+			crossRefIndex: idx
+		});
+		expect([...g.kinds(1, 2)]).toEqual(['linked-verse']);
+	});
+
+	// The defect this whole mechanism exists to prevent: two paragraphs
+	// sharing two verses weigh 8, above W_CROSS_REF, with no cross-ref
+	// between them at all. A weight test cannot tell the two apart.
+	it('never invents a cross-ref from an edge heavy with shared verses', () => {
+		const g = buildGraph({
+			paragraphs: new Map([
+				[1, para([], ['Jn 3:16', 'Jn 3:17'])],
+				[2, para([], ['Jn 3:16', 'Jn 3:17'])]
+			]),
+			crossRefIndex: NO_XREFS
+		});
+		expect(g.weight(1, 2)).toBe(8);
+		expect(g.kinds(1, 2).has('cross-ref')).toBe(false);
+		expect([...g.kinds(1, 2)]).toEqual(['shared-verse']);
+	});
+
+	it('records every kind that contributed to the same edge', () => {
+		const idx: CrossRefIndex = new Map([['Jn 10:30', new Set(['Gen 1:1'])]]);
+		const g = buildGraph({
+			paragraphs: new Map([
+				[1, para(['2'], ['Jn 3:16', 'Jn 10:30'])],
+				[2, para([], ['Jn 3:16', 'Gn 1:1'])]
+			]),
+			crossRefIndex: idx
+		});
+		expect([...g.kinds(1, 2)].sort()).toEqual(['cross-ref', 'linked-verse', 'shared-verse']);
+	});
+
+	it('is undirected, and reports no kinds for an absent edge', () => {
+		const g = buildGraph({
+			paragraphs: new Map([
+				[1, para(['2'])],
+				[2, para()],
+				[3, para()]
+			]),
+			crossRefIndex: NO_XREFS
+		});
+		expect([...g.kinds(2, 1)]).toEqual(['cross-ref']);
+		expect(g.kinds(1, 3).size).toBe(0);
+	});
+});
