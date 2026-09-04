@@ -98,9 +98,11 @@ La configuration retenue domine `top 2` seul sur presque tout — plus de chaîn
 
 | Rang | Nombre | Définition |
 | --- | --- | --- |
-| **Magistériel** | 63 | chaque pas repose sur un `cross_ref` du CEC (arêtes toutes ≥ 6) |
+| **Magistériel** | 63 | chaque pas repose sur un `cross_ref` du CEC |
 | **Mixte** | 83 | pas magistériels et pas scripturaires mêlés |
 | **Scripturaire** | 2 | aucun lien d'auteur ; rapprochement par l'Écriture seule |
+
+> **Le rang se calcule sur la *nature* des liens, jamais sur leur poids.** Une première rédaction de ce tableau glosait « magistériel » par « arêtes toutes ≥ 6 » : c'est faux, et dangereusement plausible. Les poids s'**additionnent** — deux paragraphes partageant deux versets directs pèsent 8 sans qu'aucun `cross_ref` ne les relie. Mesuré sur le premier passage réel de l'extracteur : 75 des 85 chaînes étiquetées « magistérielles » par le proxy de poids ne l'étaient pas, et 343 des 508 pas publiés n'avaient aucun `cross_ref`. Le graphe doit donc porter, par arête, la **nature** des liens qui la composent (`LinkKind`), et c'est elle seule qui détermine le rang.
 
 Ce rang est **une étiquette, jamais un filtre** : il est calculé, non estimé, et doit être exposé au lecteur : « chaque maillon de cette chaîne est un renvoi du Catéchisme lui-même » n'est pas la même affirmation que « cette chaîne est rapprochée par l'Écriture ».
 
