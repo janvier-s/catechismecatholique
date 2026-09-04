@@ -75,7 +75,9 @@ L'objectif lexicographique est essentiel. Maximiser le poids total seul autorise
 | Poids d'arête minimal | 2 |
 | Élagage de queue (`decay`) | 0,5 × moyenne courante |
 | Chaînes conservées par thème | 2 (les meilleures) |
-| Dédoublonnage | Jaccard > 0,6 intra-thème, > 0,75 global |
+| Dédoublonnage | Coefficient de recouvrement > 0,6 intra-thème, > 0,75 global |
+
+**Recouvrement, et non Jaccard.** Le dédoublonnage compare |A ∩ B| / min(|A|, |B|), non |A ∩ B| / |A ∪ B|. Les chaînes sont des chemins de longueurs très inégales (4 à 10) et la redondance dominante est l'**inclusion** : une chaîne courte entièrement contenue dans une plus longue obtient 1,00 en recouvrement et 0,40 seulement en Jaccard. Or c'est exactement ce qu'il faut supprimer — une chaîne déjà lue de bout en bout, republiée sous un second thème. Mesuré : Jaccard admet 13,6 % de chaînes en plus qui n'apportent aucun paragraphe nouveau.
 
 **Justification mesurée.** L'élagage de queue seul ne réduit pas la dérive (17–23 % quelle que soit la valeur) et détruit la longueur. Sa fonction réelle est d'**amputer un dernier pas faible pour faire monter la chaîne d'un cran de qualité**. C'est l'élagage par thème qui porte le gain. Combinés :
 
@@ -91,6 +93,8 @@ La configuration retenue domine `top 2` seul sur presque tout — plus de chaîn
 ### 3.4 Résultat et rangs de provenance
 
 **148 chaînes, 470 paragraphes couverts (16 % du corpus), 95 thèmes représentés.**
+
+> Chiffres issus du prototype de conception, à **re-mesurer** lors du premier passage complet de l'extracteur, non à supposer. Trois changements postérieurs les déplacent : les références bibliques des blocs de citation (§2), l'élagage par le côté faible plutôt que par la queue, et le tri par qualité avant dédoublonnage intra-thème.
 
 | Rang | Nombre | Définition |
 | --- | --- | --- |
