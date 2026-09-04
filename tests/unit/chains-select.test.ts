@@ -1,6 +1,12 @@
 // tests/unit/chains-select.test.ts
 import { describe, it, expect } from 'vitest';
-import { selectMembers, trimWeakEnd, tierOf, buildCandidates, PARAMS } from '../../scripts/chains/select.ts';
+import {
+	selectMembers,
+	trimWeakEnd,
+	tierOf,
+	buildCandidates,
+	PARAMS
+} from '../../scripts/chains/select.ts';
 import type { Graph } from '../../scripts/chains/graph.ts';
 
 function graphOf(edges: Record<string, number>): Graph {
@@ -106,8 +112,13 @@ describe('buildCandidates', () => {
 		['beta', { name: 'Beta', paragraphs: [10, 11, 12, 13] }]
 	]);
 	const g = graphOf({
-		'1|2': 6, '2|3': 6, '3|4': 6, '4|5': 6,
-		'10|11': 6, '11|12': 6, '12|13': 6
+		'1|2': 6,
+		'2|3': 6,
+		'3|4': 6,
+		'4|5': 6,
+		'10|11': 6,
+		'11|12': 6,
+		'12|13': 6
 	});
 
 	it('produces a candidate per theme', () => {
@@ -140,8 +151,16 @@ describe('buildCandidates', () => {
 		// throw away the better one; sorting by quality first keeps the
 		// stronger chain instead.
 		const edges: Record<string, number> = {
-			'1|5': 2, '2|3': 6, '2|5': 6, '2|6': 6, '3|8': 4, '4|8': 2, '4|11': 6,
-			'7|10': 4, '7|11': 6, '9|11': 6
+			'1|5': 2,
+			'2|3': 6,
+			'2|5': 6,
+			'2|6': 6,
+			'3|8': 4,
+			'4|8': 2,
+			'4|11': 6,
+			'7|10': 4,
+			'7|11': 6,
+			'9|11': 6
 		};
 		const gg = graphOf(edges);
 		const themes = new Map([['t', { name: 'T', paragraphs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }]]);

@@ -115,7 +115,8 @@ export function trimWeakEnd(path: number[], g: Graph): number[] {
 
 	if (fq.minEdge !== bq.minEdge) return fq.minEdge > bq.minEdge ? forward : backward;
 	if (fq.meanEdge !== bq.meanEdge) return fq.meanEdge > bq.meanEdge ? forward : backward;
-	if (forward.length !== backward.length) return forward.length > backward.length ? forward : backward;
+	if (forward.length !== backward.length)
+		return forward.length > backward.length ? forward : backward;
 	return lexLess(forward, backward) ? forward : backward;
 }
 

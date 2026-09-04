@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { FR_TO_DATASET, DATASET_FILE_TO_CODE, frToDataset } from '../../scripts/chains/book-codes.ts';
+import {
+	FR_TO_DATASET,
+	DATASET_FILE_TO_CODE,
+	frToDataset
+} from '../../scripts/chains/book-codes.ts';
 
 describe('chains book codes', () => {
 	// The whole reason this file exists. French `Sg` is Sagesse (Wisdom);
