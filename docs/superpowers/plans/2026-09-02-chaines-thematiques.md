@@ -1028,6 +1028,14 @@ failure a reader notices."
 
 ## Task 5: Selection, trim, dedupe
 
+> **AMENDED after implementation — `scripts/chains/select.ts` is the source of truth; the sketch below is superseded on three points.** Do not copy `trimTail` or `JACCARD_*` from it into a later task.
+>
+> 1. **`trimTail` → `trimWeakEnd`.** Trimming always from the tail is wrong, because `bestOrder` fixes orientation by a lexicographic tie-break: a bottleneck can land near the head, where the MINLEN floor makes it uncuttable, and the trim then amputates the healthy steps and keeps the weak one. On `1-2:12, 2-3:2, 3-4:12, 4-5:12, 5-6:12` the tail trim published `[1,2,3,4]` (weakest link 2, `mixed`) where the other end gives `[6,5,4,3]` (weakest link 12, `magisterial`). Shipped: trim both orientations, keep the better by (minEdge, meanEdge, length), tie-broken on the lexicographically smaller path. Fuzz confirms 0 improvable chains, down from 11.6 %.
+> 2. **Per-theme dedupe is quality-first.** The sketch deduped in generation order, so the survivor of a near-duplicate pair was the earliest seed rather than the better chain — 1 293 of 1 500 fuzzed themes lost a chain to a worse one, and in 285 the suppressor was itself then dropped by the top-2 slice. Shipped: generate all candidates, mark `used` for each, then sort by quality, dedupe, slice — the same shape as the global pass.
+> 3. **`JACCARD_LOCAL/GLOBAL` → `OVERLAP_LOCAL/GLOBAL`**, values unchanged. The function was always the overlap coefficient, and that is the correct measure (spec §3.3); only the names were wrong.
+>
+> Measured consequence, for Task 6: the trim fix costs about 4 % coverage and buys mean weakest link 3.38 → 3.68 and 44 % more `magisterial` chains. Spec §3.4's headline figures move **down**, and must be re-measured rather than asserted.
+
 **Files:**
 - Create: `scripts/chains/select.ts`
 - Test: `tests/unit/chains-select.test.ts`
