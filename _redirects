@@ -1,1 +1,5 @@
-# Cloudflare Pages redirects — populated by routes that need redirects
+# Cloudflare Pages redirects — served at the edge (0 Function invocations)
+/ccc /cec 308
+/ccc/* /cec/:splat 308
+/denzinger /enchiridion 308
+/denzinger/* /enchiridion/:splat 308

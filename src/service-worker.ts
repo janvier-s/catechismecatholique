@@ -6,23 +6,18 @@
 // Service worker · offline reading for the catechism + bible.
 //
 // Strategies:
-// - build assets: cached on install, served cache-first. Their filenames are
-//   content-hashed, so a cached copy is by definition the right one.
-// - static files (static/) + prerendered HTML: cached on install but served
-//   network-first. Their URLs are stable across deploys, so cache-first pins
-//   whatever happened to be cached and a fix can never reach the browser.
-//   /theme-init.js is the sharp edge here: it runs before first paint, and a
-//   stale copy silently re-introduces the theme/layout flash it exists to
-//   prevent — which is exactly what it did. Offline still works: these are
-//   pre-cached on install and refreshed on every successful fetch.
-// - /data/cec/* and /data/bible/* and /fonts/*: cache-first, lazy. These
-//   shards are immutable across deploys; serving the cached copy is correct
-//   even when a new version exists, until the SW reactivates and clears.
-// - dynamic HTML routes: network-first, fall back to cache, fall back to
-//   the cached homepage. Lets the reader keep reading offline even if the
-//   exact page wasn't pre-cached.
+// - build assets (/_app/immutable/*) + /theme-init.js: pre-cached on install
+//   (build assets served cache-first; /theme-init.js served network-first so a
+//   stale copy never re-introduces a theme/layout flash).
+// - /data/* and /fonts/*: cache-first, populated lazily on visit. Never
+//   pre-cached on install — static/data/ has >13k JSON shards, and fetching
+//   every shard + prerendered page on install multiplied each new visitor or
+//   headless crawler into ~14.8k requests and hundreds of Pages Function hits.
+// - static shell assets (/img/*, icons, manifest): network-first, lazy cache.
+// - HTML pages (prerendered and dynamic): network-first, fall back to cache,
+//   then to the cached homepage.
 
-import { build, files, version, prerendered } from '$service-worker';
+import { build, version } from '$service-worker';
 
 declare const self: ServiceWorkerGlobalScope;
 
@@ -33,14 +28,23 @@ const CACHE_VERSION = `app-${version}`;
 const DATA_CACHE = `data-${version}`;
 const FONT_CACHE = 'fonts-v1';
 
-// Everything known up front · pre-cached on install so the app works offline.
-// Deduped: `files` and `prerendered` can overlap (e.g. both list "/"), and
-// Cache.addAll() throws InvalidStateError on duplicate requests.
-const APP_SHELL = [...new Set([...build, ...files, ...prerendered])];
+// Minimal app shell pre-cached on install: content-hashed build assets plus
+// the pre-paint theme script (all static assets, 0 Pages Function invocations).
+const APP_SHELL = [...new Set([...build, '/theme-init.js'])];
 // Content-hashed build output · a cached copy can never be wrong.
 const IMMUTABLE = new Set(build);
-// Stable-URL assets · must be revalidated, see the strategy note above.
-const REVALIDATE = new Set([...files, ...prerendered]);
+// Stable-URL static assets · network-first so fixes reach browsers immediately,
+// without falling back to HTML if offline.
+const SHELL_STATIC = new Set([
+	'/theme-init.js',
+	'/site.webmanifest',
+	'/favicon.ico',
+	'/favicon.svg',
+	'/favicon-96x96.png',
+	'/apple-touch-icon.png',
+	'/web-app-manifest-192x192.png',
+	'/web-app-manifest-512x512.png'
+]);
 
 self.addEventListener('install', (event) => {
 	event.waitUntil(
@@ -79,13 +83,13 @@ self.addEventListener('fetch', (event) => {
 	// /api/search is dynamic; don't intercept (Cloudflare edge cache handles it).
 	if (url.pathname.startsWith('/api/')) return;
 
-	// /data/* · immutable text, cache-first.
+	// /data/* · immutable text, cache-first (lazy).
 	if (url.pathname.startsWith('/data/')) {
 		event.respondWith(cacheFirst(req, DATA_CACHE));
 		return;
 	}
 
-	// /fonts/* · versioned long-cache assets.
+	// /fonts/* · versioned long-cache assets (lazy).
 	if (url.pathname.startsWith('/fonts/')) {
 		event.respondWith(cacheFirst(req, FONT_CACHE));
 		return;
@@ -97,15 +101,14 @@ self.addEventListener('fetch', (event) => {
 		return;
 	}
 
-	// Static files + prerendered HTML · network-first so an updated copy is
-	// picked up on the next load rather than being pinned until the SW version
-	// changes. Falls back to the cached copy when offline.
-	if (REVALIDATE.has(url.pathname)) {
+	// Static shell files and images · network-first so updated copies are picked
+	// up on the next load, falling back to cache when offline (never HTML).
+	if (SHELL_STATIC.has(url.pathname) || url.pathname.startsWith('/img/')) {
 		event.respondWith(networkFirst(req, CACHE_VERSION));
 		return;
 	}
 
-	// HTML / other GETs · network-first, cache as backup, fall back to "/".
+	// HTML / navigations · network-first, cache as backup, fall back to "/".
 	if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')) {
 		event.respondWith(networkFirstWithFallback(req));
 		return;
@@ -118,20 +121,6 @@ async function cacheFirst(req: Request, cacheName: string): Promise<Response> {
 	const cache = await caches.open(cacheName);
 	const cached = await cache.match(req);
 	if (cached) return cached;
-	// Fonts (and any other static file) are pre-cached into CACHE_VERSION by
-	// install, but are served out of FONT_CACHE — so without this second look
-	// every font missed on the first load after an install and went to the
-	// network, which with font-display:optional is exactly what makes text
-	// paint in the fallback face. Promote the hit into the target cache so the
-	// cross-lookup only ever happens once per asset.
-	if (cacheName !== CACHE_VERSION) {
-		const shell = await caches.open(CACHE_VERSION);
-		const preCached = await shell.match(req);
-		if (preCached) {
-			void cache.put(req, preCached.clone());
-			return preCached;
-		}
-	}
 	const res = await fetch(req);
 	if (res.ok) cache.put(req, res.clone());
 	return res;

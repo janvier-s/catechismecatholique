@@ -10,27 +10,55 @@ const config = {
 	kit: {
 		adapter: adapter({
 			// Cloudflare Pages enforces ≤100 routing rules and ≤100 chars per
-			// rule. The `<all>` auto-expansion blows past both (a Boulanger
-			// lesson filename produces a 103-char rule). List wildcards for
-			// every static dir/file served directly by Pages instead.
+			// rule. Instead of `include: ['/*']` (which routes every prerendered
+			// HTML page and 404 through the Pages Function), allowlist only the
+			// dynamic/SSR route prefixes and exclude prerendered subpages nested
+			// under them. All static assets, prerendered pages, `_redirects`
+			// rules (/ccc/*, /denzinger/*, /compendium/annexe), and unknown 404s
+			// are then served directly by Pages at 0 Function invocations.
 			routes: {
-				include: ['/*'],
+				include: [
+					'/',
+					'/api/*',
+					'/bible',
+					'/bible/*',
+					'/calendrier-liturgique',
+					'/calendrier-liturgique/*',
+					'/cec',
+					'/cec/*',
+					'/cic/c/*',
+					'/cic/1983/c/*',
+					'/cic/1917/c/*',
+					'/compendium/q/*',
+					'/demo',
+					'/demo/*',
+					'/doctrine-sociale/p/*',
+					'/enchiridion/n/*',
+					'/glossaire',
+					'/glossaire/*',
+					'/grand-catechisme/*',
+					'/petit-catechisme/*',
+					'/pgmr/p/*',
+					'/pius-x-grand/*',
+					'/recherche',
+					'/recherche/*',
+					'/trente',
+					'/trente/*'
+				],
 				exclude: [
-					'/_app/*',
-					'/data/*',
-					'/img/*',
-					'/fonts/*',
-					'/favicon.ico',
-					'/favicon.svg',
-					'/favicon-96x96.png',
-					'/apple-touch-icon.png',
-					'/web-app-manifest-192x192.png',
-					'/web-app-manifest-512x512.png',
-					'/site.webmanifest',
-					'/llms.txt',
-					'/robots.txt',
-					'/theme-init.js',
-					'/service-worker.js'
+					'/api/__data.json',
+					'/cec/panorama',
+					'/cec/panorama/*',
+					'/grand-catechisme/sommaire',
+					'/grand-catechisme/sommaire/*',
+					'/petit-catechisme/sommaire',
+					'/petit-catechisme/sommaire/*',
+					'/petit-catechisme/annee-liturgique',
+					'/petit-catechisme/annee-liturgique/*',
+					'/petit-catechisme/educateurs',
+					'/petit-catechisme/educateurs/*',
+					'/petit-catechisme/histoire-revelation',
+					'/petit-catechisme/histoire-revelation/*'
 				]
 			}
 		}),
