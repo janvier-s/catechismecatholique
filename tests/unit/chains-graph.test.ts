@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildGraph } from '../../scripts/chains/graph.ts';
+import { buildGraph, MAX_XREF_RANGE } from '../../scripts/chains/graph.ts';
 import type { CrossRefIndex } from '../../scripts/chains/verses.ts';
 
 const NO_XREFS: CrossRefIndex = new Map();
@@ -133,6 +133,64 @@ describe('buildGraph', () => {
 		});
 		expect(g.neighbours(5)).toEqual([3, 9]);
 	});
+});
+
+// 69 of the corpus's 3 146 `cross_refs` entries are ranges ("128-130"),
+// not bare numbers. Reading each with a bare parseInt kept only the first
+// paragraph of every span and silently dropped 1 440 paragraph-links.
+describe('buildGraph cross-ref ranges', () => {
+	const corpus = (entries: string[], upTo = 40) => {
+		const paragraphs = new Map<number, ReturnType<typeof para>>([[1, para(entries)]]);
+		for (let n = 2; n <= upTo; n++) paragraphs.set(n, para());
+		return { paragraphs, crossRefIndex: NO_XREFS };
+	};
+
+	it('links every paragraph in a range, not just the first', () => {
+		const g = buildGraph(corpus(['5-7']));
+		expect(g.neighbours(1)).toEqual([5, 6, 7]);
+		for (const n of [5, 6, 7]) {
+			expect(g.weight(1, n)).toBe(6);
+			expect([...g.kinds(1, n)]).toEqual(['cross-ref']);
+		}
+	});
+
+	it('keeps a range exactly at the width cap', () => {
+		const g = buildGraph(corpus([`5-${5 + MAX_XREF_RANGE - 1}`]));
+		expect(g.degree(1)).toBe(MAX_XREF_RANGE);
+	});
+
+	// A span this wide is a "see this whole part" gesture with no pinpoint
+	// meaning -- the same case MAX_VERSE_GROUP handles on the verse side.
+	// Dropped whole rather than truncated: truncation invents one precise
+	// link where the source stated a span.
+	it('drops a range wider than the cap entirely, rather than truncating it', () => {
+		const g = buildGraph(corpus([`5-${5 + MAX_XREF_RANGE}`]));
+		expect(g.degree(1)).toBe(0);
+	});
+
+	it('skips the citing paragraph when a range spans it', () => {
+		const g = buildGraph(corpus(['1-3']));
+		expect(g.neighbours(1)).toEqual([2, 3]);
+	});
+
+	it('still counts a pair once when a range and a bare ref agree', () => {
+		const g = buildGraph(corpus(['5-6', '5']));
+		expect(g.weight(1, 5)).toBe(6);
+	});
+
+	it('drops the part of a range that falls outside the corpus', () => {
+		const g = buildGraph(corpus(['38-42']));
+		expect(g.neighbours(1)).toEqual([38, 39, 40]);
+	});
+
+	// No such entry exists in the corpus today -- which is exactly what was
+	// said about ranges before they were measured.
+	it.each(['12a', '1,2', '128 - 130', '-5', '', 'voir 12'])(
+		'refuses to guess at the malformed cross-ref %o',
+		(bad) => {
+			expect(() => buildGraph(corpus([bad]))).toThrow(/cross-ref/i);
+		}
+	);
 });
 
 // The weight of an edge says how strongly two paragraphs are tied; it does

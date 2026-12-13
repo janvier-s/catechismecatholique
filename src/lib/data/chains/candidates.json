@@ -1,5 +1,5 @@
 {
-	"generatedAt": "2026-09-04T06:51:06.084Z",
+	"generatedAt": "2026-09-04T07:03:31.826Z",
 	"params": {
 		"MINLEN": 4,
 		"MAXLEN": 10,
@@ -137,6 +137,24 @@
 			"tier": "mixed"
 		},
 		{
+			"themeSlug": "bapteme",
+			"themeName": "Baptême",
+			"path": [
+				2600,
+				535,
+				1286,
+				695
+			],
+			"edges": [
+				16,
+				32,
+				19
+			],
+			"minEdge": 16,
+			"meanEdge": 22.333333333333332,
+			"tier": "mixed"
+		},
+		{
 			"themeSlug": "monde",
 			"themeName": "Monde",
 			"path": [
@@ -229,6 +247,24 @@
 			"minEdge": 11,
 			"meanEdge": 21.5,
 			"tier": "mixed"
+		},
+		{
+			"themeSlug": "dieu",
+			"themeName": "Dieu",
+			"path": [
+				422,
+				151,
+				1996,
+				1265
+			],
+			"edges": [
+				27,
+				11,
+				16
+			],
+			"minEdge": 11,
+			"meanEdge": 18,
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "royaume-de-dieu",
@@ -477,6 +513,26 @@
 			"tier": "mixed"
 		},
 		{
+			"themeSlug": "fils-de-dieu",
+			"themeName": "Fils",
+			"path": [
+				540,
+				394,
+				538,
+				422,
+				151
+			],
+			"edges": [
+				8,
+				31,
+				23,
+				27
+			],
+			"minEdge": 8,
+			"meanEdge": 22.25,
+			"tier": "mixed"
+		},
+		{
 			"themeSlug": "sacrifice",
 			"themeName": "Sacrifice",
 			"path": [
@@ -559,26 +615,22 @@
 			"tier": "mixed"
 		},
 		{
-			"themeSlug": "fils-de-dieu",
-			"themeName": "Fils",
+			"themeSlug": "prophete",
+			"themeName": "Prophètes",
 			"path": [
-				654,
-				443,
-				151,
-				538,
-				394,
-				422
+				796,
+				672,
+				436,
+				1286
 			],
 			"edges": [
+				35,
 				7,
-				11,
-				23,
-				31,
-				23
+				56
 			],
 			"minEdge": 7,
-			"meanEdge": 19,
-			"tier": "mixed"
+			"meanEdge": 32.666666666666664,
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "souffrance",
@@ -617,42 +669,6 @@
 			"minEdge": 7,
 			"meanEdge": 12.25,
 			"tier": "mixed"
-		},
-		{
-			"themeSlug": "bapteme",
-			"themeName": "Baptême",
-			"path": [
-				695,
-				1286,
-				444,
-				535
-			],
-			"edges": [
-				19,
-				7,
-				7
-			],
-			"minEdge": 7,
-			"meanEdge": 11,
-			"tier": "scriptural"
-		},
-		{
-			"themeSlug": "dieu",
-			"themeName": "Dieu",
-			"path": [
-				1077,
-				257,
-				1996,
-				1265
-			],
-			"edges": [
-				9,
-				7,
-				16
-			],
-			"minEdge": 7,
-			"meanEdge": 10.666666666666666,
-			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "bapteme",
@@ -727,24 +743,6 @@
 			"minEdge": 6,
 			"meanEdge": 44.666666666666664,
 			"tier": "mixed"
-		},
-		{
-			"themeSlug": "prophete",
-			"themeName": "Prophètes",
-			"path": [
-				796,
-				672,
-				1286,
-				436
-			],
-			"edges": [
-				35,
-				6,
-				56
-			],
-			"minEdge": 6,
-			"meanEdge": 32.333333333333336,
-			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "joseph",
@@ -826,15 +824,15 @@
 			"themeSlug": "marie",
 			"themeName": "Marie",
 			"path": [
-				2674,
-				2618,
+				721,
+				963,
 				726,
-				494
+				2618
 			],
 			"edges": [
 				6,
-				33,
-				6
+				6,
+				33
 			],
 			"minEdge": 6,
 			"meanEdge": 15,
@@ -910,26 +908,6 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 13.666666666666666,
-			"tier": "scriptural"
-		},
-		{
-			"themeSlug": "dieu",
-			"themeName": "Dieu",
-			"path": [
-				1303,
-				257,
-				1996,
-				151,
-				422
-			],
-			"edges": [
-				6,
-				7,
-				11,
-				27
-			],
-			"minEdge": 6,
-			"meanEdge": 12.75,
 			"tier": "scriptural"
 		},
 		{
@@ -1043,6 +1021,28 @@
 			"tier": "scriptural"
 		},
 		{
+			"themeSlug": "signes",
+			"themeName": "Signes du Royaume",
+			"path": [
+				786,
+				2443,
+				695,
+				1286,
+				709,
+				762
+			],
+			"edges": [
+				6,
+				9,
+				19,
+				6,
+				16
+			],
+			"minEdge": 6,
+			"meanEdge": 11.2,
+			"tier": "mixed"
+		},
+		{
 			"themeSlug": "pierre",
 			"themeName": "Pierre",
 			"path": [
@@ -1059,6 +1059,28 @@
 			"minEdge": 6,
 			"meanEdge": 11,
 			"tier": "mixed"
+		},
+		{
+			"themeSlug": "eucharistie",
+			"themeName": "Banquet - repas",
+			"path": [
+				611,
+				610,
+				1329,
+				1335,
+				2618,
+				645
+			],
+			"edges": [
+				6,
+				18,
+				16,
+				8,
+				6
+			],
+			"minEdge": 6,
+			"meanEdge": 10.8,
+			"tier": "scriptural"
 		},
 		{
 			"themeSlug": "joie",
@@ -1153,6 +1175,24 @@
 			"tier": "mixed"
 		},
 		{
+			"themeSlug": "dieu",
+			"themeName": "Dieu",
+			"path": [
+				257,
+				1303,
+				1265,
+				1996
+			],
+			"edges": [
+				6,
+				7,
+				16
+			],
+			"minEdge": 6,
+			"meanEdge": 9.666666666666666,
+			"tier": "mixed"
+		},
+		{
 			"themeSlug": "annonce-de-levangile",
 			"themeName": "Annonce de la Bonne Nouvelle",
 			"path": [
@@ -1165,24 +1205,6 @@
 				6,
 				10,
 				10
-			],
-			"minEdge": 6,
-			"meanEdge": 8.666666666666666,
-			"tier": "mixed"
-		},
-		{
-			"themeSlug": "sacrement",
-			"themeName": "Sacrement",
-			"path": [
-				849,
-				1122,
-				1120,
-				1087
-			],
-			"edges": [
-				6,
-				8,
-				12
 			],
 			"minEdge": 6,
 			"meanEdge": 8.666666666666666,
@@ -1210,6 +1232,42 @@
 			],
 			"minEdge": 6,
 			"meanEdge": 8.5,
+			"tier": "mixed"
+		},
+		{
+			"themeSlug": "foi",
+			"themeName": "Foi",
+			"path": [
+				683,
+				424,
+				440,
+				153
+			],
+			"edges": [
+				6,
+				12,
+				7
+			],
+			"minEdge": 6,
+			"meanEdge": 8.333333333333334,
+			"tier": "mixed"
+		},
+		{
+			"themeSlug": "annonce-de-levangile",
+			"themeName": "Annonce de la Bonne Nouvelle",
+			"path": [
+				543,
+				2443,
+				714,
+				528
+			],
+			"edges": [
+				10,
+				8,
+				6
+			],
+			"minEdge": 6,
+			"meanEdge": 8,
 			"tier": "mixed"
 		},
 		{
@@ -1269,28 +1327,6 @@
 			"tier": "mixed"
 		},
 		{
-			"themeSlug": "foi",
-			"themeName": "Foi",
-			"path": [
-				683,
-				424,
-				440,
-				153,
-				1814,
-				2609
-			],
-			"edges": [
-				6,
-				12,
-				7,
-				6,
-				6
-			],
-			"minEdge": 6,
-			"meanEdge": 7.4,
-			"tier": "mixed"
-		},
-		{
 			"themeSlug": "revelation",
 			"themeName": "Révélation",
 			"path": [
@@ -1341,6 +1377,24 @@
 				10,
 				6,
 				6
+			],
+			"minEdge": 6,
+			"meanEdge": 7,
+			"tier": "mixed"
+		},
+		{
+			"themeSlug": "sacrement",
+			"themeName": "Sacrement",
+			"path": [
+				2625,
+				1092,
+				798,
+				790
+			],
+			"edges": [
+				6,
+				6,
+				9
 			],
 			"minEdge": 6,
 			"meanEdge": 7,
@@ -1450,13 +1504,15 @@
 			"themeSlug": "grace",
 			"themeName": "Grâce",
 			"path": [
-				1262,
+				1810,
+				1266,
 				1303,
 				1996,
 				654,
 				1987
 			],
 			"edges": [
+				6,
 				6,
 				6,
 				6,
@@ -1613,6 +1669,24 @@
 			"tier": "magisterial"
 		},
 		{
+			"themeSlug": "vie",
+			"themeName": "Vie - vie éternelle",
+			"path": [
+				336,
+				1020,
+				1524,
+				1392
+			],
+			"edges": [
+				6,
+				6,
+				6
+			],
+			"minEdge": 6,
+			"meanEdge": 6,
+			"tier": "magisterial"
+		},
+		{
 			"themeSlug": "action-de-graces",
 			"themeName": "Action de grâce",
 			"path": [
@@ -1727,6 +1801,24 @@
 			"tier": "mixed"
 		},
 		{
+			"themeSlug": "mission",
+			"themeName": "Mission",
+			"path": [
+				737,
+				1108,
+				782,
+				849
+			],
+			"edges": [
+				21,
+				5,
+				6
+			],
+			"minEdge": 5,
+			"meanEdge": 10.666666666666666,
+			"tier": "mixed"
+		},
+		{
 			"themeSlug": "redemption",
 			"themeName": "Rédemption",
 			"path": [
@@ -1765,24 +1857,6 @@
 			"minEdge": 5,
 			"meanEdge": 9.2,
 			"tier": "scriptural"
-		},
-		{
-			"themeSlug": "mission",
-			"themeName": "Mission",
-			"path": [
-				737,
-				1108,
-				782,
-				849
-			],
-			"edges": [
-				15,
-				5,
-				6
-			],
-			"minEdge": 5,
-			"meanEdge": 8.666666666666666,
-			"tier": "mixed"
 		},
 		{
 			"themeSlug": "pierre",
@@ -2045,24 +2119,6 @@
 			"tier": "scriptural"
 		},
 		{
-			"themeSlug": "signes",
-			"themeName": "Signes du Royaume",
-			"path": [
-				709,
-				762,
-				1287,
-				699
-			],
-			"edges": [
-				16,
-				4,
-				7
-			],
-			"minEdge": 4,
-			"meanEdge": 9,
-			"tier": "scriptural"
-		},
-		{
 			"themeSlug": "sacerdoce",
 			"themeName": "Sacerdoce du peuple de Dieu",
 			"path": [
@@ -2116,6 +2172,30 @@
 			],
 			"minEdge": 4,
 			"meanEdge": 8,
+			"tier": "mixed"
+		},
+		{
+			"themeSlug": "marie",
+			"themeName": "Marie",
+			"path": [
+				437,
+				484,
+				494,
+				273,
+				2097,
+				148,
+				2617
+			],
+			"edges": [
+				5,
+				10,
+				4,
+				9,
+				9,
+				10
+			],
+			"minEdge": 4,
+			"meanEdge": 7.833333333333333,
 			"tier": "mixed"
 		},
 		{
@@ -2231,6 +2311,32 @@
 			"minEdge": 4,
 			"meanEdge": 6.666666666666667,
 			"tier": "scriptural"
+		},
+		{
+			"themeSlug": "sacrement",
+			"themeName": "Sacrement",
+			"path": [
+				738,
+				849,
+				1122,
+				1120,
+				1087,
+				2839,
+				1468,
+				2305
+			],
+			"edges": [
+				6,
+				6,
+				8,
+				12,
+				4,
+				4,
+				6
+			],
+			"minEdge": 4,
+			"meanEdge": 6.571428571428571,
+			"tier": "mixed"
 		},
 		{
 			"themeSlug": "louange",
@@ -2669,42 +2775,6 @@
 			"minEdge": 2,
 			"meanEdge": 12.666666666666666,
 			"tier": "scriptural"
-		},
-		{
-			"themeSlug": "vie",
-			"themeName": "Vie - vie éternelle",
-			"path": [
-				582,
-				544,
-				1034,
-				679
-			],
-			"edges": [
-				23,
-				9,
-				2
-			],
-			"minEdge": 2,
-			"meanEdge": 11.333333333333334,
-			"tier": "scriptural"
-		},
-		{
-			"themeSlug": "annonce-de-levangile",
-			"themeName": "Annonce de la Bonne Nouvelle",
-			"path": [
-				389,
-				422,
-				333,
-				2835
-			],
-			"edges": [
-				6,
-				23,
-				2
-			],
-			"minEdge": 2,
-			"meanEdge": 10.333333333333334,
-			"tier": "mixed"
 		},
 		{
 			"themeSlug": "esprit-saint",

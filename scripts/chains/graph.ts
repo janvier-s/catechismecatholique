@@ -10,6 +10,17 @@ export const W_LINKED_VERSE = 1;
 // of edges that say nothing more specific than "both are about the faith".
 export const MAX_VERSE_GROUP = 12;
 
+// A `cross_refs` entry may be a range ("128-130"). Beyond this width it is a
+// "see this whole part" gesture rather than a pointer at particular
+// paragraphs, and is dropped whole -- the same judgement MAX_VERSE_GROUP
+// makes on the verse side. Measured over the corpus: 3 077 of the 3 146
+// entries are bare numbers and 69 are ranges, of widths
+//   2 x14, 3 x12, 4 x7, 5 x8, 6 x4, 7 x3, 8 x3, 9 x5, 11, 13, 14, 15 x2,
+//   17, 18, 19, 21, 49, 63, 1003
+// -- median 5, and a clear break after 19. The cap therefore drops four
+// entries (21, 49, 63, 1003) and keeps the other 65 whole.
+export const MAX_XREF_RANGE = 20;
+
 export interface GraphInput {
 	// `verse_refs` is every reference string the paragraph carries, from
 	// `bible_refs` and from the bible-typed entries of `magisterial_refs`
@@ -100,6 +111,32 @@ function addVerseEdges(
 	}
 }
 
+/**
+ * The paragraphs a single `cross_refs` entry points at.
+ *
+ * A bare number is itself; a range is every paragraph it spans, up to
+ * MAX_XREF_RANGE, beyond which it names nothing in particular and yields
+ * none. Anything else throws rather than being skipped or guessed at: the
+ * previous reading, a bare `parseInt`, quietly turned every range into its
+ * first paragraph and would have turned any future syntax into a plausible
+ * wrong number.
+ */
+function crossRefTargets(raw: string): number[] {
+	if (/^\d+$/.test(raw)) return [Number(raw)];
+
+	const range = /^(\d+)-(\d+)$/.exec(raw);
+	if (!range) throw new Error(`Unparseable cross-ref entry: ${JSON.stringify(raw)}`);
+
+	const start = Number(range[1]);
+	const end = Number(range[2]);
+	if (end < start) throw new Error(`Descending cross-ref range: ${JSON.stringify(raw)}`);
+	if (end - start + 1 > MAX_XREF_RANGE) return [];
+
+	const out: number[] = [];
+	for (let n = start; n <= end; n++) out.push(n);
+	return out;
+}
+
 export function buildGraph({ paragraphs, crossRefIndex }: GraphInput): Graph {
 	const adj: WeightAdj = new Map();
 	const kinds: KindAdj = new Map();
@@ -127,13 +164,14 @@ export function buildGraph({ paragraphs, crossRefIndex }: GraphInput): Graph {
 	const seen = new Set<string>();
 	for (const [from, p] of paragraphs) {
 		for (const raw of p.cross_refs) {
-			const to = Number.parseInt(raw, 10);
-			if (!Number.isFinite(to) || to === from || !paragraphs.has(to)) continue;
-			const key = `${Math.min(from, to)}|${Math.max(from, to)}`;
-			if (seen.has(key)) continue;
-			seen.add(key);
-			bump(adj, from, to, W_CROSS_REF);
-			mark(kinds, from, to, 'cross-ref');
+			for (const to of crossRefTargets(raw)) {
+				if (to === from || !paragraphs.has(to)) continue;
+				const key = `${Math.min(from, to)}|${Math.max(from, to)}`;
+				if (seen.has(key)) continue;
+				seen.add(key);
+				bump(adj, from, to, W_CROSS_REF);
+				mark(kinds, from, to, 'cross-ref');
+			}
 		}
 	}
 
