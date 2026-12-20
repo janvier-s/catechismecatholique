@@ -106,12 +106,85 @@
 				.replace(/[.,;:]$/, '') + '…'
 		);
 	}
+
+	/** "CEC 1806" is how people search; the title carries it plus the spelled-out
+	 *  "paragraphe" form and a snippet that makes every title unique. */
+	const paragraphTitle = $derived(
+		data.kind === 'paragraph'
+			? `CEC ${data.paragraph.number} – Catéchisme de l'Église Catholique, paragraphe ${data.paragraph.number} : ${paraExcerpt(data.paragraph.text_html, 45)}`
+			: ''
+	);
+	const paragraphDescription = $derived(
+		data.kind === 'paragraph'
+			? `CEC §${data.paragraph.number} : ${paraExcerpt(data.paragraph.text_html, 130)}`
+			: ''
+	);
+
+	const relatedRefs = $derived(
+		data.kind === 'paragraph'
+			? [
+					...new Set(
+						data.paragraph.cross_refs.map((r) => parseInt(r, 10)).filter((n) => Number.isFinite(n))
+					)
+				]
+			: []
+	);
+
+	/** Article + BreadcrumbList for single-paragraph pages. */
+	const jsonLdScript = $derived.by(() => {
+		if (data.kind !== 'paragraph') return '';
+		const origin = page.url.origin;
+		const url = `${origin}/cec/${data.paragraph.number}`;
+		const c = data.context;
+		const crumbs: { name: string; item?: string }[] = [
+			{ name: 'Catéchisme', item: `${origin}/cec` }
+		];
+		if (c) {
+			crumbs.push({ name: c.part.title, item: `${origin}/cec/${c.part.slug}` });
+			if (c.section) {
+				crumbs.push({
+					name: c.section.title,
+					item: `${origin}/cec/${c.part.slug}/${c.section.slug}`
+				});
+			}
+			if (c.chapter && c.section) {
+				crumbs.push({ name: c.chapter.title, item: `${origin}${chapterUrl(c)}` });
+			}
+		}
+		crumbs.push({ name: `§${data.paragraph.number}` });
+		const ld = {
+			'@context': 'https://schema.org',
+			'@graph': [
+				{
+					'@type': 'Article',
+					headline: `Catéchisme de l'Église Catholique, paragraphe ${data.paragraph.number}`,
+					description: paragraphDescription,
+					inLanguage: 'fr',
+					isAccessibleForFree: true,
+					url,
+					mainEntityOfPage: url,
+					isPartOf: { '@type': 'Book', name: "Catéchisme de l'Église Catholique" }
+				},
+				{
+					'@type': 'BreadcrumbList',
+					itemListElement: crumbs.map((cr, i) => ({
+						'@type': 'ListItem',
+						position: i + 1,
+						name: cr.name,
+						...(cr.item ? { item: cr.item } : {})
+					}))
+				}
+			]
+		};
+		return `<${'script'} type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</${'script'}>`;
+	});
 </script>
 
 <svelte:head>
 	{#if data.kind === 'paragraph'}
-		<title>Paragraphe {data.paragraph.number} du Catéchisme de l'Église Catholique</title>
-		<meta name="description" content={paraExcerpt(data.paragraph.text_html)} />
+		<title>{paragraphTitle}</title>
+		<meta name="description" content={paragraphDescription} />
+		{@html jsonLdScript}
 	{:else if data.kind === 'range'}
 		<title>Paragraphes {data.from}–{data.to} du Catéchisme de l'Église Catholique</title>
 		<meta
@@ -215,6 +288,10 @@
 
 		<div class="border-t border-border pt-6 mt-2">
 			{#if data.kind === 'paragraph'}
+				<h1 class="sr-only">
+					Catéchisme de l'Église Catholique, paragraphe {data.paragraph.number} (CEC {data.paragraph
+						.number})
+				</h1>
 				<ReadableUnit unit={{ kind: 'ccc-paragraph', data: data.paragraph }} />
 			{:else}
 				{#each data.paragraphs as p (p.number)}
@@ -257,6 +334,30 @@
 		{#each data.paragraphs as p (p.number)}
 			<ReadableUnit unit={{ kind: 'ccc-paragraph', data: p }} />
 		{/each}
+	{/if}
+
+	{#if data.kind === 'paragraph' && (relatedRefs.length > 0 || data.paragraph.bible_refs.length > 0)}
+		<section
+			class="mt-10 pt-6 border-t border-border font-ui text-sm"
+			aria-label="Pour aller plus loin"
+		>
+			<h2 class="font-semibold text-accent mb-3">Pour aller plus loin</h2>
+			{#if relatedRefs.length > 0}
+				<p class="mb-2">
+					<span class="text-muted">Renvois du CEC :</span>
+					{#each relatedRefs as n, i (n)}
+						{#if i > 0},
+						{/if}<a href="/cec/{n}" class="hover:underline">CEC {n}</a>
+					{/each}
+				</p>
+			{/if}
+			{#if data.paragraph.bible_refs.length > 0}
+				<p>
+					<span class="text-muted">Références bibliques :</span>
+					{data.paragraph.bible_refs.map((r) => r.text).join(' ; ')}
+				</p>
+			{/if}
+		</section>
 	{/if}
 
 	{#if data.kind !== 'multi'}
