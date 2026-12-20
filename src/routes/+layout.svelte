@@ -215,7 +215,10 @@
 	<link rel="canonical" href="{page.url.origin}{page.url.pathname}" />
 	<meta property="og:site_name" content="Catéchisme de l'Église Catholique" />
 	<meta property="og:locale" content="fr_FR" />
-	<meta property="og:type" content="website" />
+	<meta
+		property="og:type"
+		content={/^\/cec\/\d+$/.test(page.url.pathname) ? 'article' : 'website'}
+	/>
 	<meta property="og:url" content="{page.url.origin}{page.url.pathname}" />
 	<meta property="og:image" content={ogImage.url} />
 	<meta property="og:image:width" content={String(ogImage.width)} />

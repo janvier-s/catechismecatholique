@@ -111,12 +111,12 @@
 	 *  "paragraphe" form and a snippet that makes every title unique. */
 	const paragraphTitle = $derived(
 		data.kind === 'paragraph'
-			? `CEC ${data.paragraph.number} – Catéchisme de l'Église Catholique, paragraphe ${data.paragraph.number} : ${paraExcerpt(data.paragraph.text_html, 45)}`
+			? `CEC ${data.paragraph.number} : Catéchisme de l'Église Catholique, paragraphe ${data.paragraph.number}, ${paraExcerpt(data.paragraph.text_html, 45)}`
 			: ''
 	);
 	const paragraphDescription = $derived(
 		data.kind === 'paragraph'
-			? `CEC §${data.paragraph.number} : ${paraExcerpt(data.paragraph.text_html, 130)}`
+			? `CEC ${data.paragraph.number} : ${paraExcerpt(data.paragraph.text_html, 130)}`
 			: ''
 	);
 
@@ -129,6 +129,19 @@
 				]
 			: []
 	);
+
+	/** Up to five paragraphs either side, clamped to the deepest enclosing range,
+	 *  so every paragraph page links to its neighbours with plain anchors. */
+	const nearbyNums = $derived.by(() => {
+		if (data.kind !== 'paragraph') return [];
+		const c = data.context;
+		const r = c?.article?.range ?? c?.chapter?.range ?? c?.section?.range ?? c?.part.range;
+		const lo = Math.max(1, r?.from ?? 1, data.paragraph.number - 5);
+		const hi = Math.min(2865, r?.to ?? 2865, data.paragraph.number + 5);
+		const out: number[] = [];
+		for (let n = lo; n <= hi; n++) if (n !== data.paragraph.number) out.push(n);
+		return out;
+	});
 
 	/** Article + BreadcrumbList for single-paragraph pages. */
 	const jsonLdScript = $derived.by(() => {
@@ -151,7 +164,7 @@
 				crumbs.push({ name: c.chapter.title, item: `${origin}${chapterUrl(c)}` });
 			}
 		}
-		crumbs.push({ name: `§${data.paragraph.number}` });
+		crumbs.push({ name: `Paragraphe ${data.paragraph.number}` });
 		const ld = {
 			'@context': 'https://schema.org',
 			'@graph': [
@@ -184,6 +197,10 @@
 	{#if data.kind === 'paragraph'}
 		<title>{paragraphTitle}</title>
 		<meta name="description" content={paragraphDescription} />
+		<meta property="og:title" content={paragraphTitle} />
+		<meta property="og:description" content={paragraphDescription} />
+		<meta name="twitter:title" content={paragraphTitle} />
+		<meta name="twitter:description" content={paragraphDescription} />
 		{@html jsonLdScript}
 	{:else if data.kind === 'range'}
 		<title>Paragraphes {data.from}–{data.to} du Catéchisme de l'Église Catholique</title>
@@ -336,7 +353,7 @@
 		{/each}
 	{/if}
 
-	{#if data.kind === 'paragraph' && (relatedRefs.length > 0 || data.paragraph.bible_refs.length > 0)}
+	{#if data.kind === 'paragraph' && (relatedRefs.length > 0 || data.paragraph.bible_refs.length > 0 || nearbyNums.length > 0)}
 		<section
 			class="mt-10 pt-6 border-t border-border font-ui text-sm"
 			aria-label="Pour aller plus loin"
@@ -346,6 +363,15 @@
 				<p class="mb-2">
 					<span class="text-muted">Renvois du CEC :</span>
 					{#each relatedRefs as n, i (n)}
+						{#if i > 0},
+						{/if}<a href="/cec/{n}" class="hover:underline">CEC {n}</a>
+					{/each}
+				</p>
+			{/if}
+			{#if nearbyNums.length > 0}
+				<p class="mb-2">
+					<span class="text-muted">Paragraphes voisins :</span>
+					{#each nearbyNums as n, i (n)}
 						{#if i > 0},
 						{/if}<a href="/cec/{n}" class="hover:underline">CEC {n}</a>
 					{/each}

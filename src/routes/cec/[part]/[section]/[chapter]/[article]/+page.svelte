@@ -15,7 +15,7 @@
 			'@context': 'https://schema.org',
 			'@type': 'BreadcrumbList',
 			itemListElement: [
-				{ '@type': 'ListItem', position: 1, name: 'Catéchisme', item: `${page.url.origin}/ccc` },
+				{ '@type': 'ListItem', position: 1, name: 'Catéchisme', item: `${page.url.origin}/cec` },
 				{
 					'@type': 'ListItem',
 					position: 2,
