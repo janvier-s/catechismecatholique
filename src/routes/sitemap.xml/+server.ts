@@ -63,6 +63,7 @@ export const GET: RequestHandler = () => {
 		'/prieres-formules',
 		'/bibliotheque',
 		'/a-propos',
+		'/presse',
 		'/mentions-legales'
 	];
 

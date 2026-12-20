@@ -93,6 +93,8 @@
 		<span aria-hidden="true">·</span>
 		<a href="/api">API</a>
 		<span aria-hidden="true">·</span>
+		<a href="/presse">Presse</a>
+		<span aria-hidden="true">·</span>
 		<a href="/mentions-legales">Mentions légales</a>
 	</nav>
 
