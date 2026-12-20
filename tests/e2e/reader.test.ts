@@ -9,7 +9,7 @@ test('paragraph 27 page renders', async ({ page }) => {
 
 test('paragraph range 27-30 renders', async ({ page }) => {
 	await page.goto('/cec/27-30');
-	await expect(page).toHaveTitle(/CEC 27 : .*paragraphe 27/);
+	await expect(page).toHaveTitle(/Paragraphes.*27/);
 });
 
 test('invalid paragraph returns 404', async ({ page }) => {
