@@ -86,19 +86,20 @@ describe('the eucharistie chain against the shipped paragraph data', () => {
 	});
 });
 
-// CEC 1094 carries exactly one cross-ref, the range "128-130". Read with a
-// bare parseInt it became the single link 1094 -> 128, and the Catechism's
-// own references to 129 and 130 vanished.
-describe('a ranged cross-ref against the shipped paragraph data', () => {
-	it('links CEC 1094 to every paragraph of its 128-130 range', () => {
+// CEC 1094 cites two renvois, 128 and 130. The source writes them as one
+// marker, "128-130", where the hyphen is a separator and not a range: prepare
+// splits them (see fix(cec): split paired cross-refs), so the chain graph must
+// link 1094 to exactly those two paragraphs and never to 129.
+describe('a paired cross-ref against the shipped paragraph data', () => {
+	it('links CEC 1094 to 128 and 130 only', () => {
 		const { paragraphs } = loadCorpus(join(ROOT, 'static/data/cec/paragraphs'));
-		expect(paragraphs.get(1094)!.cross_refs).toEqual(['128-130']);
+		expect(paragraphs.get(1094)!.cross_refs).toEqual(['128', '130']);
 
 		const subset = new Map([1094, 128, 129, 130].map((n) => [n, paragraphs.get(n)!]));
 		const g = buildGraph({ paragraphs: subset, crossRefIndex: new Map() });
 
-		expect(g.neighbours(1094)).toEqual([128, 129, 130]);
-		for (const n of [128, 129, 130]) expect([...g.kinds(1094, n)]).toContain('cross-ref');
+		for (const n of [128, 130]) expect([...g.kinds(1094, n)]).toContain('cross-ref');
+		expect([...g.kinds(1094, 129)]).not.toContain('cross-ref');
 	});
 });
 
