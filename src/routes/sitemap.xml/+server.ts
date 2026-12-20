@@ -1,6 +1,7 @@
 import type { RequestHandler } from './$types';
 import { readFileSync } from 'fs';
 import { join } from 'path';
+import { execSync } from 'child_process';
 import { BOOKS } from '$lib/utils/bibleBookSlug';
 import { CORPORA } from '$lib/corpora';
 
@@ -19,7 +20,25 @@ const SITE = 'https://catechismecatholique.fr';
  *  · every shelved corpus' landing, extras, and structure-derived units
  *    (driven entirely by `src/lib/corpora.ts`)
  */
+/** Date of the last commit that changed the corpus data, so lastmod only moves
+ *  when content does. Falls back to the build date when git history is
+ *  unavailable (shallow clone, tarball). */
+function contentLastmod(): string {
+	try {
+		const d = execSync('git log -1 --format=%cs -- static/data src', {
+			stdio: ['ignore', 'pipe', 'ignore']
+		})
+			.toString()
+			.trim();
+		if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+	} catch {
+		/* fall through */
+	}
+	return new Date().toISOString().slice(0, 10);
+}
+
 export const GET: RequestHandler = () => {
+	const lastmod = contentLastmod();
 	const chapterCounts: Record<string, number> = JSON.parse(
 		readFileSync(join(process.cwd(), 'static/data/bible/chapter-counts.json'), 'utf-8')
 	);
@@ -48,6 +67,7 @@ export const GET: RequestHandler = () => {
 		'/prieres-formules',
 		'/bibliotheque',
 		'/a-propos',
+		'/presse',
 		'/mentions-legales'
 	];
 
@@ -143,7 +163,7 @@ export const GET: RequestHandler = () => {
 	const xml = [
 		'<?xml version="1.0" encoding="UTF-8"?>',
 		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-		...unique.map((url) => `  <url><loc>${SITE}${url}</loc></url>`),
+		...unique.map((url) => `  <url><loc>${SITE}${url}</loc><lastmod>${lastmod}</lastmod></url>`),
 		'</urlset>'
 	].join('\n');
 

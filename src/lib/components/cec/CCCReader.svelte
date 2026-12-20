@@ -63,7 +63,7 @@
 	<header class="mb-8">
 		<BreadcrumbRail
 			crumbs={[
-				{ href: '/ccc', title: 'Catéchisme' },
+				{ href: '/cec', title: 'Catéchisme' },
 				{
 					href: `/cec/${chapter.part_slug}`,
 					kicker: chapter.part_number ? `Partie ${chapter.part_number}` : 'Prologue',

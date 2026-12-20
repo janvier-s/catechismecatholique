@@ -210,6 +210,12 @@ export const GET: RequestHandler = () => {
 	out.push('');
 	out.push('---');
 	out.push('');
+	out.push('### Comment citer');
+	out.push('');
+	out.push(
+		`Pour citer le Catéchisme, indiquer le numéro de paragraphe et le lien canonique : « CEC 1806 », \`${SITE}/cec/1806\`. Les recherches du type « CEC 1806 » ou « catéchisme paragraphe 1806 » correspondent à la page \`/cec/1806\`. Préférer ces liens par paragraphe aux liens vers la page d'accueil.`
+	);
+	out.push('');
 	out.push('## Usage pour les modèles de langage');
 	out.push('');
 	out.push(
