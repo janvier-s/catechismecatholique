@@ -6,9 +6,9 @@
 
 **POUR DIFFUSION IMMÉDIATE**
 
-## Catéchisme de l'Église Catholique : une édition numérique gratuite, paragraphe par paragraphe, avec la Bible et dix-sept corpus classiques
+## Catéchisme de l'Église Catholique : une édition numérique gratuite, paragraphe par paragraphe, avec la Bible et seize autres textes classiques
 
-[VILLE], [DATE] — Le site **catechismecatholique.fr** met en ligne le texte intégral de l'édition française officielle du Catéchisme de l'Église Catholique : 2 865 paragraphes, chacun avec une adresse permanente (`catechismecatholique.fr/cec/1806`), ses renvois, ses références bibliques et ses sources magistérielles.
+[VILLE], [DATE]. Le site **catechismecatholique.fr** met en ligne le texte intégral de l'édition française officielle du Catéchisme de l'Église Catholique : 2 865 paragraphes, chacun avec une adresse permanente (`catechismecatholique.fr/cec/1806`), ses renvois, ses références bibliques et ses sources magistérielles.
 
 **Ce que le site permet**
 
