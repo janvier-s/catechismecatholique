@@ -22,7 +22,7 @@ python scripts/build-ccc-manifest.py \
   --lint
 ```
 
-Iterate on the leakage report until it shows `0 entries — clean`. Review the audit CSV (focus on `tier_used ∈ {2, 3}` rows). The script prints the En bref clusters at the end — eyeball them.
+Iterate on the leakage report until it shows `0 entries: clean`. Review the audit CSV (focus on `tier_used ∈ {2, 3}` rows). The script prints the En bref clusters at the end; eyeball them.
 
 ## Render V1 audio
 

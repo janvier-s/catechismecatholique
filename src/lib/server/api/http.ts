@@ -1,7 +1,7 @@
 /**
  * Shared HTTP shaping for the public API. Every `/api/*` route returns
  * through these helpers so the CORS, cache and error contract stays in one
- * place · see docs/superpowers/specs/2026-09-02-api-expansion-design.md.
+ * place.
  */
 
 export type ApiErrorCode =

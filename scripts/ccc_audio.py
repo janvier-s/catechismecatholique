@@ -1,7 +1,4 @@
-"""Shared helpers for CCC audio manifest + render pipelines.
-
-See docs/superpowers/specs/2026-05-17-ccc-audio-design.md.
-"""
+"""Shared helpers for CCC audio manifest + render pipelines."""
 
 from pathlib import Path
 

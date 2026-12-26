@@ -9,7 +9,7 @@ The site deploys to **Cloudflare Pages** via the GitHub Actions workflow at
 
 The CI workflow at [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs
 lint, type-check, unit tests and a build on every push and PR. Deploys are
-gated on nothing right now — wire `needs: ci` if you want the deploy to wait
+gated on nothing right now; wire `needs: ci` if you want the deploy to wait
 on a green CI.
 
 ---
@@ -37,7 +37,7 @@ Pick the domain in the dashboard → it's shown in the right sidebar under
 
 ### 3. Create the Pages project
 
-Either via CLI (recommended — wrangler is already in `devDependencies`):
+Either via CLI (recommended, since wrangler is already in `devDependencies`):
 
 ```bash
 npx wrangler login                         # one-time browser OAuth
@@ -47,11 +47,11 @@ npx wrangler pages project create catechismecatholique --production-branch=main
 …or via the dashboard: **Workers & Pages → Create application → Pages →
 Direct Upload**, name it `catechismecatholique`.
 
-> Don't use the dashboard's **Connect to Git** option — the deploy workflow in
+> Don't use the dashboard's **Connect to Git** option: the deploy workflow in
 > this repo handles the GitHub side itself, and the two paths would conflict.
 
 The project name (`catechismecatholique`) is what goes into the `CF_PAGES_PROJECT`
-secret. Pick a different name if you want — just keep it consistent with the
+secret. Pick a different name if you want, just keep it consistent with the
 secret.
 
 ### 4. (Optional) KV namespace for `/recherche`
@@ -60,7 +60,7 @@ The `/recherche` page is backed by a Cloudflare KV namespace bound as
 `SEARCH_INDEX`. Without it the rest of the site works fine, but search
 returns 500.
 
-**A. Skip it for the first deploy** — open `wrangler.toml`, comment out the
+**A. Skip it for the first deploy:** open `wrangler.toml`, comment out the
 `[[kv_namespaces]]` block, deploy, come back to this later.
 
 **B. Set it up properly:**
@@ -89,7 +89,7 @@ Token**:
 | Account → Workers KV Storage | Edit (omit if you skipped KV) |
 | Account Resources            | Include → your account        |
 
-Save the resulting token string — Cloudflare only shows it once.
+Save the resulting token string; Cloudflare only shows it once.
 
 ### 6. Add the three GitHub secrets
 
@@ -138,7 +138,7 @@ npm run generate-og-image
 ```
 
 Writes `static/img/og-image.png` and `static/img/og-image.webp`. Commit the
-new files — the homepage references them via absolute URL.
+new files; the homepage references them via absolute URL.
 
 ## Re-generating the catechism data
 
@@ -152,12 +152,12 @@ from the upstream catechism source. The build runs this automatically via
 
 ## Troubleshooting
 
-- **CI fails on `prettier`** — run `npx prettier --write .` locally and commit
+- **CI fails on `prettier`**: run `npx prettier --write .` locally and commit
   the result
-- **Deploy fails with KV binding error** — either create the namespace
+- **Deploy fails with KV binding error**: either create the namespace
   (step 4B) or comment out the `[[kv_namespaces]]` block in `wrangler.toml`
-- **`/recherche` returns 500 after deploy** — KV namespace exists but the
+- **`/recherche` returns 500 after deploy**: KV namespace exists but the
   index hasn't been uploaded; run `npm run upload-index`
-- **Custom domain stuck on "verifying"** — DNS hasn't propagated; the apex
+- **Custom domain stuck on "verifying"**: DNS hasn't propagated; the apex
   record (`@`) needs to point at the Pages project. Cloudflare creates this
   automatically when the domain is on Cloudflare DNS

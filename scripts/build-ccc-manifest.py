@@ -78,7 +78,7 @@ def main() -> int:
     lines: list[str] = []
     if not flagged:
         lines.append("=== Latin/Greek leakage report ===")
-        lines.append("0 entries — clean")
+        lines.append("0 entries: clean")
     else:
         lines.append("=== Latin/Greek leakage report ===")
         for idx, word in flagged:
@@ -104,7 +104,7 @@ def main() -> int:
             print(f"  {entry['chapter_slug']}: §{r[0]}–§{r[1] if len(r) > 1 else r[0]}")
 
     if args.lint and flagged:
-        print("\nlint FAILED — clean the leakage report or extend the allowlist.", file=sys.stderr)
+        print("\nlint FAILED: clean the leakage report or extend the allowlist.", file=sys.stderr)
         return 1
     return 0
 
