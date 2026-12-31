@@ -1,4 +1,11 @@
 # Cloudflare Pages redirects — served at the edge (0 Function invocations)
+# Legacy slugs that are not handled by the Worker (GSC 404s)
+/2-notre-pere-qui-es-aux-cieux /prieres-formules 308
+/calendrier /calendrier-liturgique 308
+/calendrier/a /calendrier-liturgique/a 308
+/calendrier/b /calendrier-liturgique/b 308
+/calendrier/c /calendrier-liturgique/c 308
+/calendrier/solennites /calendrier-liturgique/solennites 308
 /ccc /cec 308
 /ccc/* /cec/:splat 308
 /denzinger /enchiridion 308

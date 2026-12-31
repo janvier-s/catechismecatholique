@@ -1,5 +1,6 @@
 import { redirect, type Handle } from '@sveltejs/kit';
 import { CORS_HEADERS } from '$lib/server/api/http';
+import { legacyRedirect } from '$lib/server/legacy-redirects';
 
 /**
  * Permanent redirect for legacy `/ccc[/...]` paths to the canonical `/cec`
@@ -9,6 +10,11 @@ import { CORS_HEADERS } from '$lib/server/api/http';
  */
 export const handle: Handle = async ({ event, resolve }) => {
 	const p = event.url.pathname;
+	// Legacy slugs from earlier sitemaps that Google still requests (GSC 404s).
+	// These paths run through the Worker, so Pages' static _redirects cannot serve them.
+	const legacy = legacyRedirect(p);
+	if (legacy) throw redirect(308, legacy + event.url.search);
+
 	if (p === '/ccc' || p.startsWith('/ccc/')) {
 		const target = '/cec' + p.slice(4) + event.url.search;
 		throw redirect(308, target);
