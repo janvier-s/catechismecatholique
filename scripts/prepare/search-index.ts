@@ -48,6 +48,7 @@ function stripHtml(s: string): string {
 	return s
 		.replace(/<sup[^>]*>[^<]*<\/sup>/g, '')
 		.replace(/<[^>]+>/g, ' ')
+		.replace(/&#160;|&nbsp;/g, ' ')
 		.replace(/\s+/g, ' ')
 		.trim();
 }
